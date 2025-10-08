@@ -17,6 +17,7 @@
     "@mantine/core": "^8.3.3",
     "@mantine/hooks": "^8.3.3",
     "@mantine/notifications": "^8.3.3",
+    "@modelcontextprotocol/sdk": "^1.19.1",
     "@prisma/client": "^6.7.0",
     "@tabler/icons-react": "^3.35.0",
     "@types/jwt-decode": "^3.1.0",
