@@ -21,7 +21,9 @@ import { useLocalStorage } from '@mantine/hooks'
 import {
     IconChevronLeft,
     IconChevronRight,
-    IconDashboard
+    IconDashboard,
+    IconKey,
+    IconLock
 } from '@tabler/icons-react'
 import type { User } from 'generated/prisma'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
@@ -170,10 +172,17 @@ function NavigationDashboard() {
             />
             <NavLink
                 active={isActive('/dashboard/apikey')}
-                leftSection={<IconDashboard size={20} />}
+                leftSection={<IconKey size={20} />}
                 label="Dashboard Overview"
                 description="Quick summary and activity highlights"
                 onClick={() => navigate(clientRoutes['/dashboard/apikey'])}
+            />
+            <NavLink
+                active={isActive('/dashboard/credential')}
+                leftSection={<IconLock size={20} />}
+                label="Dashboard Overview"
+                description="Quick summary and activity highlights"
+                onClick={() => navigate(clientRoutes['/dashboard/credential'])}
             />
         </Stack>
     )
