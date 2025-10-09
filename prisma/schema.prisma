@@ -37,3 +37,22 @@ model Credential {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+model Pengaduan {
+  id            String          @id @default(cuid())
+  jenis_laporan String
+  name          String?
+  phone         String?
+  detail        String?
+  status        StatusPengaduan @default(diterima)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+}
+
+enum StatusPengaduan {
+  diterima
+  antrian
+  dikerjakan
+  ditolak
+  selesai
+}
