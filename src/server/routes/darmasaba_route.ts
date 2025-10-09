@@ -238,10 +238,10 @@ const DarmasabaRoute = new Elysia({
 
     }, {
         body: t.Object({
-            jenis_laporan: t.String(),
-            name: t.String(),
-            phone: t.String(),
-            detail: t.String()
+            jenis_laporan: t.String({ minLength: 1, error: "jenis laporan harus diisi" }),
+            name: t.String({ minLength: 1, error: "name harus diisi" }),
+            phone: t.String({ minLength: 1, error: "phone harus diisi" }),
+            detail: t.String({ minLength: 1, error: "detail harus diisi" })
         }),
         detail: {
             summary: "buat-pengaduan atau pelaporan",
