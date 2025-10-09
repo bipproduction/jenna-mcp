@@ -238,9 +238,7 @@ const DarmasabaRoute = new Elysia({
 
     }, {
         body: t.Object({
-            jenis_laporan: t.Union(
-                pengaduanDesa.map((v) => t.Literal(v))
-            ),
+            jenis_laporan: t.String(),
             name: t.String(),
             phone: t.String(),
             detail: t.String()
