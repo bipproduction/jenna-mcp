@@ -30,7 +30,7 @@ const DarmasabaRoute = new Elysia({
         })
     }, {
         detail: {
-            summary: "/repos",
+            summary: "repos",
             description: "get list of repositories"
         }
     })
@@ -57,7 +57,7 @@ const DarmasabaRoute = new Elysia({
         })
     }, {
         detail: {
-            summary: "/ls",
+            summary: "ls",
             description: "get list of dir in darmasaba"
         }
     })
@@ -88,7 +88,7 @@ const DarmasabaRoute = new Elysia({
             dir: t.String()
         }),
         detail: {
-            summary: "/ls/:dir",
+            summary: "ls",
             description: "get list of files in darmasaba/<dir>"
         }
     })
@@ -122,7 +122,7 @@ const DarmasabaRoute = new Elysia({
             file_name: t.String()
         }),
         detail: {
-            summary: "/file/:dir/:file_name",
+            summary: "file",
             description: "get content of file in darmasaba/<dir>/<file_name>"
         }
     })

@@ -133,8 +133,8 @@ const Auth = new Elysia({
         password: t.String(),
       }),
       detail: {
-        description: 'Login with phone; auto-register if not found',
         summary: 'login',
+        description: 'Login with phone; auto-register if not found',
       },
     }
   )
@@ -146,8 +146,9 @@ const Auth = new Elysia({
     },
     {
       detail: {
-        description: 'Logout (clear token cookie)',
         summary: 'logout',
+        description: 'Logout (clear token cookie)',
+        
       },
     }
   )

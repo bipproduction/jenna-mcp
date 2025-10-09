@@ -9,7 +9,6 @@ import Auth from "./server/routes/auth_route";
 import CredentialRoute from "./server/routes/credential_route";
 import DarmasabaRoute from "./server/routes/darmasaba_route";
 import { convertOpenApiToMcp } from "./server/lib/mcp-converter";
-import McpRoute from "./server/routes/mcp_route";
 
 const Docs = new Elysia()
   .use(Swagger({
@@ -48,7 +47,7 @@ const app = new Elysia()
       tags: ["MCP"],
     }
   })
-  .use(McpRoute)
+  // .use(McpRoute)
   .get("*", html)
   .listen(3000, () => {
     console.log("Server running at http://localhost:3000");

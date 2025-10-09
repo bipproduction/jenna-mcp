@@ -20,13 +20,22 @@ const CredentialRoute = new Elysia({
         body: t.Object({
             name: t.String(),
             value: t.String(),
-        })
+        }),
+        detail: {
+            summary: 'create',
+            description: 'create credential',
+        }
     })
     .get("/list", async (ctx) => {
         const list = await prisma.credential.findMany()
         return {
             message: "success",
             list
+        }
+    }, {
+        detail: {
+            summary: 'list',
+            description: 'get credential list',
         }
     })
     .delete("/rm", async (ctx) => {
@@ -40,7 +49,11 @@ const CredentialRoute = new Elysia({
     }, {
         body: t.Object({
             id: t.String()
-        })
+        }),
+        detail: {
+            summary: 'rm',
+            description: 'delete credential by id',
+        }
     })
 
 export default CredentialRoute
