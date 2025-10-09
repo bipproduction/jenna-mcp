@@ -23,6 +23,11 @@ const ApiUser = new Elysia({
     return {
       user: user as User
     }
+  },{
+    detail: {
+      summary: "find",
+      description: "find user",
+    }
   })
 
 const Api = new Elysia({
