@@ -2,9 +2,7 @@
 import { jwt as jwtPlugin, type JWTPayloadSpec } from '@elysiajs/jwt'
 import Elysia, { t, type Cookie, type HTTPHeaders, type StatusMap } from 'elysia'
 import { type ElysiaCookie } from 'elysia/cookies'
-
 import { prisma } from '@/server/lib/prisma'
-import type { User } from 'generated/prisma'
 
 const secret = process.env.JWT_SECRET
 if (!secret) {
@@ -109,7 +107,7 @@ async function login({
 
 const Auth = new Elysia({
   prefix: '/auth',
-  detail: { description: 'Auth API', summary: 'Auth API', tags: ['auth'] },
+  tags: ["auth"],
 })
   .use(
     jwtPlugin({

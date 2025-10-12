@@ -5,34 +5,6 @@ const url = "https://cld-dkr-makuro-seafile.wibudev.com/api2"
 const TOKEN = "fa49bf1774cad2ec89d2882ae2c6ac1f5d7df445"
 const REPO_ID = "de64ff3c-0081-45f3-a5a6-6c799a098649"
 
-const pengaduanDesa: string[] = [
-    "Pengaduan Pelayanan Publik Desa",
-    "Pengaduan Bantuan Sosial (Bansos)",
-    "Pengaduan Penyalahgunaan Dana Desa",
-    "Pengaduan Infrastruktur Rusak (jalan, jembatan, saluran air)",
-    "Pengaduan Lingkungan (sampah, pencemaran, banjir)",
-    "Pengaduan Keamanan dan Ketertiban",
-    "Pengaduan Sengketa Tanah Desa",
-    "Pengaduan Ketenagakerjaan (tenaga kerja lokal, proyek desa)",
-    "Pengaduan Disiplin Aparat Desa",
-    "Pengaduan Administrasi Kependudukan (KTP, KK, surat menyurat)",
-    "Pengaduan Layanan Kesehatan Masyarakat",
-    "Pengaduan Pendidikan (sekolah, bantuan siswa miskin)",
-    "Pengaduan Usaha Mikro dan UMKM Desa",
-    "Pengaduan Kegiatan Bumdes",
-    "Pengaduan Pungutan Liar atau Gratifikasi",
-    "Pengaduan Kekerasan Rumah Tangga atau Sosial",
-    "Pengaduan Pelanggaran Adat dan Norma Sosial",
-    "Pengaduan Proyek Pembangunan Tidak Transparan",
-    "Pengaduan Bencana Alam dan Penanganannya",
-    "Pengaduan Diskriminasi atau Ketidakadilan Sosial",
-    "Pengaduan Pelanggaran Hak Tanah Kas Desa",
-    "Pengaduan Penyaluran Air dan Irigasi",
-    "Pengaduan Akses Internet atau Telekomunikasi Desa",
-    "Pengaduan Fasilitas Umum Tidak Layak",
-    "Pengaduan Kegiatan Tidak Berizin di Wilayah Desa"
-] as const;
-
 
 const DarmasabaRoute = new Elysia({
     prefix: "/darmasaba",

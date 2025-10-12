@@ -50,7 +50,7 @@ export async function convertOpenApiToMcp(baseUrl: string): Promise<McpManifest>
         for (const [method, def] of Object.entries<any>(methods)) {
             const tags = def.tags || ["default"]
             const tag = tags[0]
-            const operationId = def.operationId || `${method}_${path.replace(/[\/{}]/g, "_")}`
+            const operationId = def.operationId || `${method}_${path.replace(/\//g, "_")}`
 
             manifest.capabilities[tag] ??= {}
 

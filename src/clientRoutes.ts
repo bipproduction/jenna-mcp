@@ -1,11 +1,25 @@
 // AUTO-GENERATED FILE
 const clientRoutes = {
-  "/": "/",
   "/login": "/login",
-  "/dashboard": "/dashboard",
-  "/dashboard/landing": "/dashboard/landing",
-  "/dashboard/apikey": "/dashboard/apikey",
-  "/dashboard/credential": "/dashboard/credential",
+  "/darmasaba": "/darmasaba",
+  "/darmasaba/surat-keterangan-usaha": "/darmasaba/surat-keterangan-usaha",
+  "/darmasaba/surat-keterangan-tidak-mampu": "/darmasaba/surat-keterangan-tidak-mampu",
+  "/darmasaba/darmasaba-home": "/darmasaba/darmasaba-home",
+  "/darmasaba/kartu-tanda-penduduk": "/darmasaba/kartu-tanda-penduduk",
+  "/darmasaba/kartu-keluarga": "/darmasaba/kartu-keluarga",
+  "/darmasaba/laporan-sampah": "/darmasaba/laporan-sampah",
+  "/darmasaba/surat-keterangan-penghasilan": "/darmasaba/surat-keterangan-penghasilan",
+  "/darmasaba/surat-keterangan-domisili-organisasi": "/darmasaba/surat-keterangan-domisili-organisasi",
+  "/darmasaba/surat-keterangan-belum-kawin": "/darmasaba/surat-keterangan-belum-kawin",
+  "/darmasaba/keterangan-kelahiran": "/darmasaba/keterangan-kelahiran",
+  "/darmasaba/surat-keterangan-tempat-usaha": "/darmasaba/surat-keterangan-tempat-usaha",
+  "/darmasaba/surat-keterangan-kelakuan-baik": "/darmasaba/surat-keterangan-kelakuan-baik",
+  "/": "/",
+  "/scr": "/scr",
+  "/scr/dashboard": "/scr/dashboard",
+  "/scr/dashboard/credential/credential": "/scr/dashboard/credential/credential",
+  "/scr/dashboard/dashboard-home": "/scr/dashboard/dashboard-home",
+  "/scr/dashboard/apikey/apikey": "/scr/dashboard/apikey/apikey",
   "/*": "/*"
 } as const;
 
