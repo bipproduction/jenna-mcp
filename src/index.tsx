@@ -9,6 +9,7 @@ import DarmasabaRoute from "./server/routes/darmasaba_route";
 import { convertOpenApiToMcp } from "./server/lib/mcp-converter";
 import UserRoute from "./server/routes/user_route";
 import LayananRoute from "./server/routes/layanan_route";
+import AduanRoute from "./server/routes/aduan_route";
 
 const Docs = new Elysia({
   tags: ["docs"],
@@ -27,7 +28,8 @@ const Api = new Elysia({
   .use(DarmasabaRoute)
   .use(CredentialRoute)
   .use(UserRoute)
-  .use(LayananRoute);
+  .use(LayananRoute)
+  .use(AduanRoute);
 
 const app = new Elysia()
   .use(Api)
