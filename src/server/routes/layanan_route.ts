@@ -70,5 +70,6 @@ const LayananRoute = new Elysia({
             description: "status ktp",
         }
     })
+    
 
 export default LayananRoute
