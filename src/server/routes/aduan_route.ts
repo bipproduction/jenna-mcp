@@ -43,5 +43,17 @@ const AduanRoute = new Elysia({
             description: "tool untuk membuat aduan sampah liar",
         }
     })
+    .get("/list-aduan-sampah", async () => {
+        const data = await prisma.pengaduanSampah.findMany()
+        return {
+            success: true,
+            data: data
+        }
+    }, {
+        detail: {
+            summary: "list aduan sampah",
+            description: "tool untuk melihat list aduan sampah liar",
+        }
+    })
 
 export default AduanRoute
