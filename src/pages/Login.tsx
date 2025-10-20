@@ -8,6 +8,7 @@ import {
 } from "@mantine/core";
 import { useState } from "react";
 import apiFetch from "../lib/apiFetch";
+import clientRoutes from "@/clientRoutes";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -24,7 +25,7 @@ export default function Login() {
 
       if (response.data?.token) {
         localStorage.setItem("token", response.data.token);
-        window.location.href = "/dashboard";
+        window.location.href = clientRoutes["/scr/dashboard"];
         return;
       }
 
