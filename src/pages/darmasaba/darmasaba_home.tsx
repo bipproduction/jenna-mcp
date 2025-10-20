@@ -23,7 +23,9 @@ export default function DarmasabaPage() {
           </Button>
           <Button
             variant="outline"
-            onClick={() => navigate(clientRoutes["/darmasaba/kartu-tanda-penduduk"])}
+            onClick={() =>
+              navigate(clientRoutes["/darmasaba/kartu-tanda-penduduk"])
+            }
           >
             Form KTP
           </Button>
@@ -35,43 +37,61 @@ export default function DarmasabaPage() {
           </Button>
           <Button
             variant="outline"
-            onClick={() => navigate(clientRoutes["/darmasaba/surat-keterangan-domisili-organisasi"])}
+            onClick={() =>
+              navigate(
+                clientRoutes["/darmasaba/surat-keterangan-domisili-organisasi"],
+              )
+            }
           >
             Form SKDO
           </Button>
           <Button
             variant="outline"
-            onClick={() => navigate(clientRoutes["/darmasaba/surat-keterangan-penghasilan"])}
+            onClick={() =>
+              navigate(clientRoutes["/darmasaba/surat-keterangan-penghasilan"])
+            }
           >
             Form SKP
           </Button>
           <Button
             variant="outline"
-            onClick={() => navigate(clientRoutes["/darmasaba/surat-keterangan-tidak-mampu"])}
+            onClick={() =>
+              navigate(clientRoutes["/darmasaba/surat-keterangan-tidak-mampu"])
+            }
           >
             Form SKTM
           </Button>
           <Button
             variant="outline"
-            onClick={() => navigate(clientRoutes["/darmasaba/surat-keterangan-kelakuan-baik"])}
+            onClick={() =>
+              navigate(
+                clientRoutes["/darmasaba/surat-keterangan-kelakuan-baik"],
+              )
+            }
           >
             Form SKK
           </Button>
           <Button
             variant="outline"
-            onClick={() => navigate(clientRoutes["/darmasaba/surat-keterangan-usaha"])}
+            onClick={() =>
+              navigate(clientRoutes["/darmasaba/surat-keterangan-usaha"])
+            }
           >
             Form SKU
           </Button>
           <Button
             variant="outline"
-            onClick={() => navigate(clientRoutes["/darmasaba/surat-keterangan-tempat-usaha"])}
+            onClick={() =>
+              navigate(clientRoutes["/darmasaba/surat-keterangan-tempat-usaha"])
+            }
           >
             Form SKTU
           </Button>
           <Button
             variant="outline"
-            onClick={() => navigate(clientRoutes["/darmasaba/surat-keterangan-belum-kawin"])}
+            onClick={() =>
+              navigate(clientRoutes["/darmasaba/surat-keterangan-belum-kawin"])
+            }
           >
             Form Belum Kawin
           </Button>

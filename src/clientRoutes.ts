@@ -20,6 +20,7 @@ const clientRoutes = {
   "/scr/dashboard/credential/credential": "/scr/dashboard/credential/credential",
   "/scr/dashboard/dashboard-home": "/scr/dashboard/dashboard-home",
   "/scr/dashboard/apikey/apikey": "/scr/dashboard/apikey/apikey",
+  "/dir/dir": "/dir/dir",
   "/*": "/*"
 } as const;
 

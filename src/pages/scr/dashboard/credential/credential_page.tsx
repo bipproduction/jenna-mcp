@@ -69,7 +69,8 @@ function CredentialCreate() {
       showNotification({
         color: "teal",
         title: "Credential Saved",
-        message: data?.message || "Your credential has been successfully added.",
+        message:
+          data?.message || "Your credential has been successfully added.",
       });
       reloadState();
     } catch {
@@ -164,7 +165,7 @@ function CredentialCreate() {
 
 function CredentialList() {
   const { data, mutate, isLoading } = useSwr("/", () =>
-    apiFetch.api.credential.list.get()
+    apiFetch.api.credential.list.get(),
   );
 
   useShallowEffect(() => {
@@ -263,9 +264,7 @@ function CredentialList() {
                 (e.currentTarget.style.boxShadow =
                   "0 0 10px rgba(0,255,200,0.2)")
               }
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.boxShadow = "none")
-              }
+              onMouseLeave={(e) => (e.currentTarget.style.boxShadow = "none")}
             >
               <Flex align="center" justify="space-between">
                 <Stack gap={2}>

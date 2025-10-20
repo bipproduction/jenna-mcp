@@ -20,6 +20,7 @@ import DashboardHome from "./pages/scr/dashboard/dashboard_home";
 import ApikeyPage from "./pages/scr/dashboard/apikey/apikey_page";
 import DashboardLayout from "./pages/scr/dashboard/dashboard_layout";
 import ScrLayout from "./pages/scr/scr_layout";
+import DirPage from "./pages/dir/dir_page";
 import NotFound from "./pages/NotFound";
 
 export default function AppRoutes() {
@@ -97,6 +98,7 @@ export default function AppRoutes() {
             />
           </Route>
         </Route>
+        <Route path="/dir/dir" element={<DirPage />} />
         <Route path="/*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
