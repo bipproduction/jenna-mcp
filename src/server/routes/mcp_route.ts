@@ -1,7 +1,7 @@
 import { Elysia, t } from "elysia";
 
 export const MCPRoute = new Elysia({
-  prefix: "/api/mcp-server", // ✅ Sesuaikan dengan endpoint n8n
+  prefix: "/mcp-server", // ✅ Sesuaikan dengan endpoint n8n
   tags: ["mcp-server"],
 })
   .post("/mcp", ({ body, set }) => {
