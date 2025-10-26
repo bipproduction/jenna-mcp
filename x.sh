@@ -1,3 +1,2 @@
-curl -N -X GET https://cld-dkr-prod-jenna-mcp.wibudev.com/mcp-server/mcp \
-  -H "Content-Type: application/json" \
-  -d '{"id":1,"method":"tools/list"}'
+curl -N -X GET https://n8n.wibudev.com/mcp/fd665648-b38d-4bee-9ab8-11ca0cd83d0d \
+  -H "Content-Type: application/json" 
