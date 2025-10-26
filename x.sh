@@ -1,2 +1,2 @@
-curl -N https://cid-dkr-prod-jenna-mcp.wibudev.com/mcp-server/sse
+curl -N -v -X GET "https://n8n.wibudev.com/mcp/123?method=mcp/version"
 
