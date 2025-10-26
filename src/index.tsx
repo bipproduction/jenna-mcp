@@ -10,8 +10,9 @@ import { convertOpenApiToMcp } from "./server/lib/mcp-converter";
 import UserRoute from "./server/routes/user_route";
 import LayananRoute from "./server/routes/layanan_route";
 import AduanRoute from "./server/routes/aduan_route";
-import MCPRoute from "./server/routes/mcp_route";
+
 import { cors } from "@elysiajs/cors";
+import { MCPRoute } from "./server/routes/mcp_route";
 
 const Docs = new Elysia({
   tags: ["docs"],
@@ -34,7 +35,6 @@ const Api = new Elysia({
   .use(AduanRoute);
 
 const app = new Elysia()
-  .use(cors())
   .use(Api)
   .use(Docs)
   .use(Auth)
@@ -53,6 +53,11 @@ const app = new Elysia()
   )
   .use(MCPRoute)
   // .get("/*", html)
+  .onRequest(({ set }) => {
+    set.headers["Access-Control-Allow-Origin"] = "*";
+    set.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS";
+    set.headers["Access-Control-Allow-Headers"] = "Content-Type";
+  })
   .listen(3000, () => {
     console.log("Server running at http://localhost:3000");
   });
