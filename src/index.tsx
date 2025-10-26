@@ -30,13 +30,13 @@ const Api = new Elysia({
   .use(CredentialRoute)
   .use(UserRoute)
   .use(LayananRoute)
-  .use(AduanRoute)
-  .use(MCPRoute);
+  .use(AduanRoute);
 
 const app = new Elysia()
   .use(Api)
   .use(Docs)
   .use(Auth)
+  .use(MCPRoute)
   .get(
     "/.well-known/mcp.json",
     async () => {
