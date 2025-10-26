@@ -1,6 +1,7 @@
 import Elysia from "elysia";
 import { t } from "elysia";
 
+
 const MCPRoute = new Elysia({
     prefix: "mcp",
     tags: ["mcp"],
@@ -47,3 +48,5 @@ const MCPRoute = new Elysia({
             description: "hello world",
         }
     })
+
+export default MCPRoute
