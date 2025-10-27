@@ -194,14 +194,14 @@ const DarmasabaRoute = new Elysia({
     .post("/buat-pengaduan", async ({ body }) => {
         const { jenis_laporan, name, phone, detail } = body
 
-        await prisma.pengaduan.create({
-            data: {
-                jenis_laporan,
-                detail,
-                name,
-                phone
-            }
-        })
+        // await prisma.pengaduan.create({
+        //     data: {
+        //         jenis_laporan,
+        //         detail,
+        //         name,
+        //         phone
+        //     }
+        // })
 
         return `
         ${JSON.stringify(body)}
@@ -223,14 +223,14 @@ const DarmasabaRoute = new Elysia({
     .post("/status-pengaduan", async ({ body }) => {
         const { name, phone } = body
 
-        const pengaduan = await prisma.pengaduan.findMany({
-            where: {
-                name,
-                phone
-            }
-        })
+        // const pengaduan = await prisma.pengaduan.findMany({
+        //     where: {
+        //         name,
+        //         phone
+        //     }
+        // })
 
-        return pengaduan
+        // return pengaduan
 
     }, {
         body: t.Object({

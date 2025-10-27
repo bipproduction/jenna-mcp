@@ -23,12 +23,12 @@ const AduanRoute = new Elysia({
     })
     .post("/aduan-sampah", async (ctx) => {
         const { judul, deskripsi } = ctx.body;
-        await prisma.pengaduanSampah.create({
-            data: {
-                judul,
-                deskripsi,
-            }
-        })
+        // await prisma.pengaduanSampah.create({
+        //     data: {
+        //         judul,
+        //         deskripsi,
+        //     }
+        // })
         return {
             success: true,
             data: "berhasil membuat aduan sampah"
@@ -44,11 +44,11 @@ const AduanRoute = new Elysia({
         }
     })
     .get("/list-aduan-sampah", async () => {
-        const data = await prisma.pengaduanSampah.findMany()
-        return {
-            success: true,
-            data: data
-        }
+        // const data = await prisma.pengaduanSampah.findMany()
+        // return {
+        //     success: true,
+        //     data: data
+        // }
     }, {
         detail: {
             summary: "list aduan sampah",

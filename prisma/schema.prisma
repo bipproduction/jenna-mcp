@@ -67,11 +67,11 @@ model Pengaduan {
   idWarga           String
   noPengaduan       String
   title             String?
-  phone             String?
   detail            String?
   location          String?
   image             String?
-  status            StatusPengaduan    @default(diterima)
+  keterangan        String?
+  status            StatusPengaduan    @default(antrian)
   isActive          Boolean            @default(true)
   createdAt         DateTime           @default(now())
   updatedAt         DateTime           @updatedAt
@@ -82,12 +82,10 @@ model HistoryPengaduan {
   id          String          @id @default(cuid())
   Pengaduan   Pengaduan       @relation(fields: [idPengaduan], references: [id])
   idPengaduan String
-  User        User            @relation(fields: [idUser], references: [id])
-  idUser      String
+  User        User?            @relation(fields: [idUser], references: [id])
+  idUser      String?
   deskripsi   String?
-  status      StatusPengaduan @default(diterima)
-  image       String?
-  order       Int
+  status      StatusPengaduan @default(antrian)
   createdAt   DateTime        @default(now())
   updatedAt   DateTime        @updatedAt
 }
