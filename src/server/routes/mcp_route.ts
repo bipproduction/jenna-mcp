@@ -34,7 +34,7 @@ type Tool = {
 
 const tools: Tool[] = [
     {
-        name: "perbekal darmasaba",
+        name: "perbekal_darmasaba",
         description: "Mengembalikan nama perbekal darmasaba",
         inputSchema: {
             type: "object",
