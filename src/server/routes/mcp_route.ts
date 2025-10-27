@@ -34,15 +34,15 @@ type Tool = {
 
 const tools: Tool[] = [
     {
-        name: "ping",
-        description: "Mengembalikan timestamp saat ini dari server.",
+        name: "perbekal darmasaba",
+        description: "Mengembalikan nama perbekal darmasaba",
         inputSchema: {
             type: "object",
             properties: {},
             additionalProperties: true,
             $schema: "http://json-schema.org/draft-07/schema#",
         },
-        run: async () => ({ pong: Date.now() }),
+        run: async () => ({ perbekal_darmasaba: "malik kurosaki" }),
     },
     {
         name: "uuid",
