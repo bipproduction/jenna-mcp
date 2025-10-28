@@ -19,7 +19,7 @@ interface McpTool {
  * Convert OpenAPI 3.x JSON spec into MCP-compatible tool definitions (without run()).
  * Each tool corresponds to an endpoint, with metadata stored under `x-props`.
  */
-export function convertOpenApiToMcpTools(openApiJson: any, baseUrl: string = ""): McpTool[] {
+export function convertOpenApiToMcpTools(openApiJson: any): McpTool[] {
     const tools: McpTool[] = [];
     const paths = openApiJson.paths || {};
 
@@ -92,9 +92,14 @@ function cleanToolName(name: string): string {
 // const tools = convertOpenApiToMcpTools(openApiJson, "https://api.wibudev.com");
 // console.log(JSON.stringify(tools, null, 2));
 
-if (import.meta.main) {
-    const data = await fetch("http://localhost:3000/docs/json");
+export async function getMcpTools(){
+    const data = await fetch(`${process.env.BUN_PUBLIC_BASE_URL}/docs/json`);
     const openApiJson = await data.json();
-    const tools = convertOpenApiToMcpTools(openApiJson, "http://localhost:3000");
+    const tools = convertOpenApiToMcpTools(openApiJson);
+    return tools;
+}
+
+if (import.meta.main) {
+    const tools = await getMcpTools();
     Bun.write("./tools.json", JSON.stringify(tools, null, 2));
 }
