@@ -16,7 +16,6 @@ model Role {
   User      User[]
 }
 
-
 model User {
   id               String             @id @default(cuid())
   Role             Role?              @relation(fields: [roleId], references: [id])
@@ -25,6 +24,7 @@ model User {
   email            String?            @unique
   password         String?
   phone            String?            @unique
+  isActive         Boolean            @default(true)
   createdAt        DateTime           @default(now())
   updatedAt        DateTime           @updatedAt
   ApiKey           ApiKey[]
@@ -83,7 +83,7 @@ model HistoryPengaduan {
   id          String          @id @default(cuid())
   Pengaduan   Pengaduan       @relation(fields: [idPengaduan], references: [id])
   idPengaduan String
-  User        User?            @relation(fields: [idUser], references: [id])
+  User        User?           @relation(fields: [idUser], references: [id])
   idUser      String?
   deskripsi   String?
   status      StatusPengaduan @default(antrian)
@@ -95,6 +95,7 @@ model Warga {
   id        String      @id @default(cuid())
   name      String?
   phone     String?     @unique
+  isActive  Boolean     @default(true)
   createdAt DateTime    @default(now())
   updatedAt DateTime    @updatedAt
   Pengaduan Pengaduan[]
