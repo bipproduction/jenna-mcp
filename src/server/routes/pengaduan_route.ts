@@ -148,7 +148,7 @@ const PengaduanRoute = new Elysia({
       }
    })
    .post("/update-status", async ({ body }) => {
-      const { id, status, keterangan } = body
+      const { id, status, keterangan, idUser } = body
       let deskripsi = ""
 
       const pengaduan = await prisma.pengaduan.update({
@@ -165,13 +165,13 @@ const PengaduanRoute = new Elysia({
          throw new Error("gagal membuat pengaduan")
       }
 
-      if(status === "diterima") {
+      if (status === "diterima") {
          deskripsi = "Pengaduan diterima oleh admin"
-      } else if(status === "dikerjakan") {
+      } else if (status === "dikerjakan") {
          deskripsi = "Pengaduan dikerjakan oleh petugas"
-      } else if(status === "ditolak") {
+      } else if (status === "ditolak") {
          deskripsi = "Pengaduan ditolak dengan keterangan " + keterangan
-      } else if(status === "selesai") {
+      } else if (status === "selesai") {
          deskripsi = "Pengaduan selesai"
       }
 
@@ -180,7 +180,7 @@ const PengaduanRoute = new Elysia({
             idPengaduan: pengaduan.id,
             deskripsi,
             status: status as StatusPengaduan,
-            idUser: ""
+            idUser,
          }
       })
 
@@ -192,12 +192,98 @@ const PengaduanRoute = new Elysia({
       body: t.Object({
          id: t.String({ minLength: 1, error: "id harus diisi" }),
          status: t.String({ minLength: 1, error: "status harus diisi" }),
-         keterangan: t.Any()
+         keterangan: t.Any(),
+         idUser: t.String({ minLength: 1, error: "idUser harus diisi" }),
       }),
 
       detail: {
          summary: "update status pengaduan",
          description: `tool untuk update status pengaduan`
+      }
+   })
+   .get("/detail", async ({ query }) => {
+      const { id } = query
+      const data = await prisma.pengaduan.findUnique({
+         where: {
+            id,
+         },
+         select: {
+            id: true,
+            noPengaduan: true,
+            title: true,
+            detail: true,
+            location: true,
+            image: true,
+            idCategory: true,
+            idWarga: true,
+            status: true,
+            keterangan: true,
+            createdAt: true,
+            updatedAt: true,
+            CategoryPengaduan: {
+               select: {
+                  name: true
+               }
+            },
+            Warga: {
+               select: {
+                  name: true,
+               }
+            }
+         }
+      })
+
+      const dataHistory = await prisma.historyPengaduan.findMany({
+         where: {
+            idPengaduan: id,
+         },
+         select: {
+            id: true,
+            deskripsi: true,
+            status: true,
+            createdAt: true,
+            idUser: true,
+            User: {
+               select: {
+                  name: true,
+               }
+            }
+         }
+      })
+
+      const dataHistoryFix = dataHistory.map((item) => {
+         return {
+            id: item.id,
+            deskripsi: item.deskripsi,
+            status: item.status,
+            createdAt: item.createdAt,
+            idUser: item.idUser,
+            nameUser: item.User?.name,
+         }
+      })
+
+      const datafix = {
+         id: data?.id,
+         noPengaduan: data?.noPengaduan,
+         title: data?.title,
+         detail: data?.detail,
+         location: data?.location,
+         image: data?.image,
+         CategoryPengaduan: data?.CategoryPengaduan.name,
+         idWarga: data?.idWarga,
+         nameWarga: data?.Warga?.name,
+         status: data?.status,
+         keterangan: data?.keterangan,
+         createdAt: data?.createdAt,
+         updatedAt: data?.updatedAt,
+         history: dataHistoryFix,
+      }
+
+      return datafix
+   }, {
+      detail: {
+         summary: "get detail pengaduan",
+         description: `tool untuk mendapatkan detail pengaduan`
       }
    })
 export default PengaduanRoute
