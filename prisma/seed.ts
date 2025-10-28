@@ -17,6 +17,7 @@ const role = [
 
 const user = [
     {
+        id: "bip",
         name: "Bip",
         email: "bip@bip.com",
         password: "bip",
@@ -25,16 +26,6 @@ const user = [
 ];
 
 (async () => {
-    for (const u of user) {
-        await prisma.user.upsert({
-            where: { email: u.email },
-            create: u,
-            update: u
-        })
-
-        console.log(`✅ User ${u.email} seeded successfully`)
-    }
-
     for (const r of role) {
         console.log(`Seeding role ${r.name}`)
         await prisma.role.upsert({
@@ -45,6 +36,18 @@ const user = [
 
         console.log(`✅ Role ${r.name} seeded successfully`)
     }
+    
+    for (const u of user) {
+        await prisma.user.upsert({
+            where: { email: u.email },
+            create: u,
+            update: u
+        })
+
+        console.log(`✅ User ${u.email} seeded successfully`)
+    }
+
+    
 
 
 })().catch((e) => {
