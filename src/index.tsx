@@ -25,14 +25,14 @@ const Api = new Elysia({
   prefix: "/api",
   tags: ["api"],
 })
+  .use(PengaduanRoute)
   .use(apiAuth)
   .use(ApiKeyRoute)
   .use(DarmasabaRoute)
   .use(CredentialRoute)
   .use(UserRoute)
   .use(LayananRoute)
-  .use(AduanRoute)
-  .use(PengaduanRoute);
+  .use(AduanRoute);
 
 const app = new Elysia()
   .use(Api)
