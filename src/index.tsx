@@ -13,6 +13,7 @@ import AduanRoute from "./server/routes/aduan_route";
 
 import { cors } from "@elysiajs/cors";
 import { MCPRoute } from "./server/routes/mcp_route";
+import PengaduanRoute from "./server/routes/pengaduan_route";
 
 const Docs = new Elysia({
   tags: ["docs"],
@@ -32,7 +33,8 @@ const Api = new Elysia({
   .use(CredentialRoute)
   .use(UserRoute)
   .use(LayananRoute)
-  .use(AduanRoute);
+  .use(AduanRoute)
+  .use(PengaduanRoute);
 
 const app = new Elysia()
   .use(Api)
@@ -52,7 +54,7 @@ const app = new Elysia()
     },
   )
   .use(MCPRoute)
-  // .get("/*", html)
+  .get("/*", html)
   .onRequest(({ set }) => {
     set.headers["Access-Control-Allow-Origin"] = "*";
     set.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS";
