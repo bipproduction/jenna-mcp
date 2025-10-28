@@ -96,6 +96,7 @@ const LayananRoute = new Elysia({
       detail: {
         summary: "Create Layanan KTP/KK",
         description: "Create a new service request for KTP or KK.",
+        tags: ["mcp"],
       },
     }
   )
@@ -131,6 +132,7 @@ const LayananRoute = new Elysia({
       detail: {
         summary: "Cek Status KTP",
         description: "Retrieve the current status of a KTP/KK request by unique ID.",
+        tags: ["mcp"],
       },
     }
   );
