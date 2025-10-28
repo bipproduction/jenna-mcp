@@ -16,6 +16,7 @@ model Role {
   User      User[]
 }
 
+
 model User {
   id               String             @id @default(cuid())
   Role             Role?              @relation(fields: [roleId], references: [id])
