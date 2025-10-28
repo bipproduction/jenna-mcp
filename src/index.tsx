@@ -9,9 +9,9 @@ import CredentialRoute from "./server/routes/credential_route";
 import DarmasabaRoute from "./server/routes/darmasaba_route";
 import LayananRoute from "./server/routes/layanan_route";
 import UserRoute from "./server/routes/user_route";
-
 import { MCPRoute } from "./server/routes/mcp_route";
 import PengaduanRoute from "./server/routes/pengaduan_route";
+import cors from "@elysiajs/cors";
 
 const PORT = process.env.PORT || 3000;
 
@@ -38,9 +38,9 @@ const Api = new Elysia({
   .use(PengaduanRoute);
 
 const app = new Elysia()
+  .use(cors())
   .use(Auth)
   .use(Api)
-
   .use(MCPRoute)
   .get("/*", html)
   .listen(PORT, () => {
