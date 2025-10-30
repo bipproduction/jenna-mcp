@@ -1,3 +1,4 @@
+import { categoryPelayananSurat } from "@/lib/categoryPelayananSurat";
 import { prisma } from "@/server/lib/prisma";
 
 const category = [
@@ -78,6 +79,16 @@ const user = [
         })
 
         console.log(`✅ Category ${c.name} seeded successfully`)
+    }
+
+    for (const cp of categoryPelayananSurat){
+        await prisma.categoryPelayanan.upsert({
+            where: { id: cp.id },
+            create: cp,
+            update: cp
+        })
+
+        console.log(`✅ Category Pelayanan ${cp.name} seeded successfully`)
     }
 
 
