@@ -142,6 +142,7 @@ model HistoryPelayanan {
   User               User?           @relation(fields: [idUser], references: [id])
   idUser             String?
   deskripsi          String?
+  keteranganAlasan   String?
   status             StatusPengaduan @default(antrian)
   isActive           Boolean         @default(true)
   createdAt          DateTime        @default(now())
