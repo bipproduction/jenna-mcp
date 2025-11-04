@@ -14,7 +14,7 @@ export const categoryPelayananSurat = [
     name: "Surat Keterangan Belum Kawin",
     syaratDokumen: [
       { name: "pengantar kelian", desc: "Surat Pengantar Kelian Banjar Dinas" },
-      { name: "ktp/kk", desc: "Fotokopi KTP dan Kartu Keluarga" },
+      { name: "ktp/kk", desc: "Fotokopi KTP atau Kartu Keluarga" },
       { name: "akta cerai", desc: "Fotokopi Akta Cerai bagi yang berstatus janda/duda" }
     ],
     dataText: ["nik", "nama", "tempat tanggal lahir", "jenis kelamin", "alamat", "status perkawinan"]
@@ -43,7 +43,7 @@ export const categoryPelayananSurat = [
     name: "Surat Keterangan Kelakuan Baik (Pengantar SKCK)",
     syaratDokumen: [
       { name: "pengantar kelian", desc: "Surat Pengantar Kelian Banjar Dinas" },
-      { name: "ktp/kk", desc: "Fotokopi KTP dan Kartu Keluarga" }
+      { name: "ktp/kk", desc: "Fotokopi KTP atau Kartu Keluarga" }
     ],
     dataText: ["nik", "nama", "tempat tanggal lahir", "jenis kelamin", "alamat", "keperluan"]
   },
