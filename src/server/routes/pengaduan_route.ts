@@ -4,7 +4,7 @@ import { getLastUpdated } from "../lib/get-last-updated"
 import { generateNoPengaduan } from "../lib/no-pengaduan"
 import { normalizePhoneNumber } from "../lib/normalizePhone"
 import { prisma } from "../lib/prisma"
-import { defaultConfigSF, uploadFile } from "../lib/seafile"
+import { defaultConfigSF, uploadFile, uploadFileBase64 } from "../lib/seafile"
 
 const PengaduanRoute = new Elysia({
    prefix: "pengaduan",
@@ -432,38 +432,71 @@ const PengaduanRoute = new Elysia({
          tags: ["mcp"]
       }
    })
-   .post("/upload",
-      async ({ body }) => {
-         const { file } = body;
+   .post("/upload", async ({ body }) => {
+      const { file } = body;
 
-         // Validasi file
-         if (!file) {
-            return { success: false, message: "File tidak ditemukan" };
-         }
+      // Validasi file
+      if (!file) {
+         return { success: false, message: "File tidak ditemukan" };
+      }
 
-         // Upload ke Seafile (pastikan uploadFile menerima Blob atau ArrayBuffer)
-         // const buffer = await file.arrayBuffer();
-         const result = await uploadFile(defaultConfigSF, file);
+      // Upload ke Seafile (pastikan uploadFile menerima Blob atau ArrayBuffer)
+      // const buffer = await file.arrayBuffer();
+      const result = await uploadFile(defaultConfigSF, file);
 
-         return {
-            success: true,
-            message: "Upload berhasil",
-            filename: file.name,
-            size: file.size,
-            seafileResult: result
-         };
+      return {
+         success: true,
+         message: "Upload berhasil",
+         filename: file.name,
+         size: file.size,
+         seafileResult: result
+      };
+   }, {
+      body: t.Object({
+         file: t.File({ format: "binary" })
+      }),
+      detail: {
+         summary: "Upload File",
+         description: "Tool untuk upload file ke Seafile",
+         tags: ["mcp"],
+         consumes: ["multipart/form-data"]
       },
-      {
-         body: t.Object({
-            file: t.File({ format: "binary" })
-         }),
-         detail: {
-            summary: "Upload File",
-            description: "Tool untuk upload file ke Seafile",
-            tags: ["mcp"],
-            consumes: ["multipart/form-data"]
-         },
-      })
+   })
+   .post("/upload-base64", async ({ body }) => {
+      const { file } = body;
+
+      // Validasi file
+      if (!file) {
+         return { success: false, message: "File tidak ditemukan" };
+      }
+
+      // Konversi file ke base64
+      const buffer = await file.arrayBuffer();
+      const base64String = Buffer.from(buffer).toString("base64");
+
+      // (Opsional) jika perlu dikirim ke Seafile sebagai base64
+      const result = await uploadFileBase64(defaultConfigSF, { name: file.name, data: base64String });
+
+      return {
+         success: true,
+         message: "Upload berhasil",
+         filename: file.name,
+         size: file.size,
+         base64Preview: base64String.slice(0, 100) + "...", // hanya preview
+         seafileResult: result
+      };
+   }, {
+      body: t.Object({
+         file: t.File({ format: "binary" })
+      }),
+      detail: {
+         summary: "Upload File (Base64)",
+         description: "Tool untuk upload file ke Seafile dalam format Base64",
+         tags: ["mcp"],
+         consumes: ["multipart/form-data"]
+      },
+   })
+
    .get("/list", async ({ query }) => {
       const { take, page, search, status } = query
       const skip = !page ? 0 : (Number(page) - 1) * (!take ? 10 : Number(take))
@@ -500,7 +533,7 @@ const PengaduanRoute = new Elysia({
          ]
       }
 
-      if (status && status !== "all") {
+      if (status && status !== "semua") {
          where = {
             ...where,
             status: status
@@ -511,7 +544,7 @@ const PengaduanRoute = new Elysia({
          skip,
          take: !take ? 10 : Number(take),
          orderBy: {
-            createdAt: "asc"
+            createdAt: "desc"
          },
          where,
          select: {

@@ -230,7 +230,7 @@ function NavigationDashboard() {
       description: "Manage pengaduan warga",
     },
     {
-      path: "/scr/dashboard/pelayanan",
+      path: "/scr/dashboard/pelayanan-surat/list-pelayanan",
       icon: <IconFileCertificate size={20} />,
       label: "Pelayanan Surat",
       description: "Manage pelayanan surat",
