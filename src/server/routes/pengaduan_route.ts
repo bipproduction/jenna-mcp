@@ -463,10 +463,10 @@ const PengaduanRoute = new Elysia({
       },
    })
    .post("/upload-base64", async ({ body }) => {
-      const { file } = body;
+      const { data } = body;
 
       // Validasi file
-      if (!file) {
+      if (!data) {
          return { success: false, message: "File tidak ditemukan" };
       }
 
@@ -475,7 +475,7 @@ const PengaduanRoute = new Elysia({
       // const base64String = Buffer.from(buffer).toString("base64");
 
       // (Opsional) jika perlu dikirim ke Seafile sebagai base64
-      const result = await uploadFileBase64(defaultConfigSF, { name: 'contoh', data: file });
+      const result = await uploadFileBase64(defaultConfigSF, { name: 'contoh', data: data });
 
       return {
          success: true,
@@ -487,7 +487,7 @@ const PengaduanRoute = new Elysia({
       };
    }, {
       body: t.Object({
-         file: t.String()
+         data: t.String()
       }),
       detail: {
          summary: "Upload File (Base64)",
