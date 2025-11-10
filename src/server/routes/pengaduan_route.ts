@@ -563,6 +563,7 @@ const PengaduanRoute = new Elysia({
       const dataFix = data.map((item) => {
          return {
             noPengaduan: item.noPengaduan,
+            id: item.id,
             title: item.title,
             detail: item.detail,
             status: item.status,
