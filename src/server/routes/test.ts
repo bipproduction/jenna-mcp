@@ -17,8 +17,8 @@ const TestRoute = new Elysia({
         gambar: t.String(),
     }),
     detail: {
-        summary: "upload base64",
-        description: "upload base64",
+        summary: "test simpan data rapat",
+        description: "test simpan data rapat memerlukan base64 gambar",
     }
 })
 
