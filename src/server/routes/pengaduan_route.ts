@@ -469,10 +469,11 @@ const PengaduanRoute = new Elysia({
       return {
          success: true,
          message: "Upload berhasil",
-         // filename: file.name,
-         // size: file.size,
-         // base64Preview: base64String.slice(0, 100) + "...", // hanya preview
-         seafileResult: result
+         data: {
+            name,
+            mimetype,
+            ext,
+         }
       };
    }, {
       body: t.Object({
