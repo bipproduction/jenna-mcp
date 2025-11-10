@@ -4,6 +4,12 @@ const TestRoute = new Elysia({
     prefix: "test",
     tags: ["mcp", "test"],
 }).post("/test-info-rapat", ({ body }) => {
+    if (!body.gambar) {
+        return {
+            success: false,
+            message: "gambar harus diisi",
+        }
+    }
     return {
         success: true,
         message: "data info rapat berhasil diambil",
