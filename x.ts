@@ -10,7 +10,8 @@ const base64Data = fileBuffer.toString("base64");
 
 // 3️⃣ Buat payload JSON
 const payload = {
-  file: base64Data,
+  data: base64Data,
+  mimetype: "image/png"
 };
 
 // 4️⃣ Kirim ke server pakai fetch
