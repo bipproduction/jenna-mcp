@@ -195,7 +195,9 @@ function ListPelayananSurat({ status }: { status: StatusKey }) {
               boxShadow: "0 0 20px rgba(0,255,200,0.08)",
             }}
             onClick={() => {
-              navigate(`/scr/dashboard/pelayanan-surat/detail-pelayanan?id=${v.id}`);
+              navigate(
+                `/scr/dashboard/pelayanan-surat/detail-pelayanan?id=${v.id}`,
+              );
             }}
           >
             <Stack gap="md">
