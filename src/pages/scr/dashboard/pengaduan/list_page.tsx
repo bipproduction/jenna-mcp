@@ -115,7 +115,9 @@ type StatusKey =
   | "ditolak"
   | "selesai"
   | "semua";
+
 function ListPengaduan({ status }: { status: StatusKey }) {
+  const navigate = useNavigate();
   const [page, setPage] = useState(1);
   const [value, setValue] = useState("");
   const { data, mutate, isLoading } = useSwr("/", () =>
@@ -196,6 +198,7 @@ function ListPengaduan({ status }: { status: StatusKey }) {
               borderColor: "rgba(100,100,100,0.2)",
               boxShadow: "0 0 20px rgba(0,255,200,0.08)",
             }}
+            onClick={() => navigate(`/scr/dashboard/pengaduan/detail?id=${v.id}`)}
           >
             <Stack gap="md">
               <Flex align="center" justify="space-between">
