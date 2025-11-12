@@ -1,4 +1,5 @@
 import DesaSetting from "@/components/DesaSetting";
+import KategoriPengaduan from "@/components/KategoriPengaduan";
 import {
   Button,
   Card,
@@ -80,7 +81,7 @@ export default function DetailSettingPage() {
             }}
           >
             {type === "cat-pengaduan" ? (
-              <KategoriPengaduanPage />
+              <KategoriPengaduan />
             ) : type === "cat-pelayanan" ? (
               <KategoriPengaduanPage />
             ) : type === "desa" ? (
