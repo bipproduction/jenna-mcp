@@ -25,7 +25,7 @@ const TestRoute = new Elysia({
 })
     
 .post("/simpan-rapat", ({ body }) => {
-    if (!body.gambar) {
+    if (!body.image_name) {
         return {
             success: false,
             message: "gambar harus diisi",
@@ -34,14 +34,14 @@ const TestRoute = new Elysia({
     return {
         success: true,
         message: "data info rapat berhasil diambil",
-        chunk: body.gambar.substring(22)
+        chunk: body.image_name.substring(22)
     }
 }, {
     body: t.Object({
         judul: t.String(),
         tanggal: t.String(),
         deskripsi: t.String(),
-        gambar: t.Required(t.String()),
+        image_name: t.Required(t.String()),
     }),
     detail: {
         summary: "simpan data rapat",
