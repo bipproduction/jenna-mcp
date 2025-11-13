@@ -21,9 +21,15 @@ const PengaduanRoute = new Elysia({
          },
          orderBy: {
             name: "asc"
+         },
+         select: {
+            id: true,
+            name: true,
          }
       })
-      return data
+
+      
+      return {data}
    }, {
       detail: {
          summary: "List Kategori Pengaduan",
