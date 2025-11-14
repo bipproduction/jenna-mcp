@@ -33,7 +33,6 @@ const Api = new Elysia({
   .use(PengaduanRoute)
   .use(PelayananRoute)
   .use(ConfigurationDesaRoute)
-  .use(WargaRoute)
   .use(TestRoute)
   .use(apiAuth)
   .use(ApiKeyRoute)
