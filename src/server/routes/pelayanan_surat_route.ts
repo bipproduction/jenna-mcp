@@ -1,8 +1,8 @@
-import Elysia, { StatusMap, t } from "elysia"
-import { generateNoPengajuanSurat } from "../lib/no-pengajuan-surat"
-import { prisma } from "../lib/prisma"
+import Elysia, { t } from "elysia"
 import type { StatusPengaduan } from "generated/prisma"
+import { generateNoPengajuanSurat } from "../lib/no-pengajuan-surat"
 import { normalizePhoneNumber } from "../lib/normalizePhone"
+import { prisma } from "../lib/prisma"
 
 const PelayananRoute = new Elysia({
    prefix: "pelayanan",
@@ -15,7 +15,7 @@ const PelayananRoute = new Elysia({
          where: {
             isActive: true
          },
-         orderBy:{
+         orderBy: {
             name: "asc"
          }
       })
@@ -42,8 +42,8 @@ const PelayananRoute = new Elysia({
    }, {
       body: t.Object({
          name: t.String({ minLength: 1, error: "name harus diisi" }),
-         syaratDokumen: t.Array(t.String({ minLength: 1, error: "syaratDokumen harus diisi" })),
-         dataText: t.Array(t.String({ minLength: 1, error: "dataText harus diisi" })),
+         syaratDokumen: t.Any(),
+         dataText: t.Any(),
       }),
       detail: {
          summary: "buat kategori pelayanan surat",
@@ -69,8 +69,8 @@ const PelayananRoute = new Elysia({
       body: t.Object({
          id: t.String({ minLength: 1, error: "id harus diisi" }),
          name: t.String({ minLength: 1, error: "name harus diisi" }),
-         syaratDokumen: t.Array(t.String({ minLength: 1, error: "syaratDokumen harus diisi" })),
-         dataText: t.Array(t.String({ minLength: 1, error: "dataText harus diisi" })),
+         syaratDokumen: t.Any(),
+         dataText: t.Any(),
       }),
       detail: {
          summary: "update kategori pelayanan surat",
