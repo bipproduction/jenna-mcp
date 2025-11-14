@@ -1,3 +1,4 @@
+import apiFetch from "@/lib/apiFetch";
 import {
   Button,
   Card,
@@ -10,41 +11,30 @@ import {
   Table,
   Title,
 } from "@mantine/core";
+import { useShallowEffect } from "@mantine/hooks";
 import { IconSearch } from "@tabler/icons-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import useSWR from "swr";
 
 export default function ListWargaPage() {
   const navigate = useNavigate();
-  const [value, setValue] = useState("");
-  const elements = [
-    { position: 6, mass: 12.011, symbol: "C", name: "Carbon" },
-    { position: 7, mass: 14.007, symbol: "N", name: "Nitrogen" },
-    { position: 39, mass: 88.906, symbol: "Y", name: "Yttrium" },
-    { position: 56, mass: 137.33, symbol: "Ba", name: "Barium" },
-    { position: 58, mass: 140.12, symbol: "Ce", name: "Cerium" },
-  ];
+  const { data, mutate, isLoading } = useSWR("/", () =>
+    apiFetch.api.warga.list.get({
+      query: {
+        search: value,
+      },
+    }),
+  );
 
-  const rows = elements.map((element) => (
-    <Table.Tr key={element.name}>
-      <Table.Td>{element.position}</Table.Td>
-      <Table.Td>{element.name}</Table.Td>
-      <Table.Td>{element.symbol}</Table.Td>
-      <Table.Td>{element.mass}</Table.Td>
-      <Table.Td>
-        <Button
-          variant="outline"
-          onClick={() => {
-            navigate(
-              `/scr/dashboard/warga/detail-warga?id=${element.position}`,
-            );
-          }}
-        >
-          Detail
-        </Button>
-      </Table.Td>
-    </Table.Tr>
-  ));
+  const list = data?.data || [];
+
+  const [value, setValue] = useState("");
+
+  useShallowEffect(() => {
+    mutate();
+  }, [value]);
+
 
   return (
     <Container size="xl" py="xl" w={"100%"}>
@@ -81,14 +71,39 @@ export default function ListWargaPage() {
           <Table>
             <Table.Thead>
               <Table.Tr>
-                <Table.Th>Tanggal</Table.Th>
-                <Table.Th>Deskripsi</Table.Th>
-                <Table.Th>Status</Table.Th>
-                <Table.Th>User</Table.Th>
+                <Table.Th>Nama</Table.Th>
+                <Table.Th>No Telepon</Table.Th>
                 <Table.Th>Aksi</Table.Th>
               </Table.Tr>
             </Table.Thead>
-            <Table.Tbody>{rows}</Table.Tbody>
+            <Table.Tbody>
+              {
+                list?.length === 0 ? (
+                  <Table.Tr>
+                    <Table.Td colSpan={3} align="center">Tidak ada data</Table.Td>
+                  </Table.Tr>
+                ) : (
+                  list?.map((item, i) => (
+                    <Table.Tr key={i}>
+                      <Table.Td>{item.name}</Table.Td>
+                      <Table.Td>{item.phone}</Table.Td>
+                      <Table.Td>
+                        <Button
+                          variant="outline"
+                          onClick={() => {
+                            navigate(
+                              `/scr/dashboard/warga/detail-warga?id=${item.id}`,
+                            );
+                          }}
+                        >
+                          Detail
+                        </Button>
+                      </Table.Td>
+                    </Table.Tr>
+                  ))
+                )
+              }
+            </Table.Tbody>
           </Table>
         </Stack>
       </Card>
