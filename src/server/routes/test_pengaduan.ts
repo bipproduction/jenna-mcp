@@ -4,7 +4,7 @@ import { generateNoPengaduan } from "../lib/no-pengaduan";
 import { normalizePhoneNumber } from "../lib/normalizePhone";
 
 const TestPengaduanRoute = new Elysia({
-    prefix: "test-pengaduan"
+    prefix: "online-pengaduan"
 })
     .get("/category", async () => {
         const data = await prisma.categoryPengaduan.findMany({
