@@ -118,21 +118,18 @@ const TestPengaduanRoute = new Elysia({
     }, {
         body: t.Object({
             judulPengaduan: t.String({
-                minLength: 3,
                 error: "Judul pengaduan harus diisi dan minimal 3 karakter",
                 examples: ["Sampah menumpuk di depan rumah"],
                 description: "Judul singkat dari pengaduan warga"
             }),
 
             detailPengaduan: t.String({
-                minLength: 5,
                 error: "Deskripsi pengaduan harus diisi dan minimal 10 karakter",
                 examples: ["Terdapat sampah yang menumpuk selama seminggu di depan rumah saya"],
                 description: "Penjelasan lebih detail mengenai pengaduan"
             }),
 
             lokasi: t.String({
-                minLength: 5,
                 error: "Lokasi pengaduan harus diisi",
                 examples: ["Jl. Raya No. 1, RT 01 RW 02, Darmasaba"],
                 description: "Alamat atau titik lokasi pengaduan"
@@ -145,21 +142,18 @@ const TestPengaduanRoute = new Elysia({
             }),
 
             kategoriId: t.String({
-                minLength: 1,
                 error: "ID kategori pengaduan harus diisi",
                 examples: ["kebersihan"],
                 description: "ID atau nama kategori pengaduan (contoh: kebersihan, keamanan, lainnya)"
             }),
 
             wargaId: t.String({
-                minLength: 1,
                 error: "ID warga harus diisi",
                 examples: ["budiman"],
                 description: "ID unik warga yang melapor (jika sudah terdaftar)"
             }),
 
             noTelepon: t.String({
-                minLength: 1,
                 error: "Nomor telepon harus diisi",
                 examples: ["08123456789", "+628123456789"],
                 description: "Nomor telepon warga pelapor"
