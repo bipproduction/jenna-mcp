@@ -128,7 +128,7 @@ async function handleMCPRequestAsync(
                         content: [
                             isObject
                                 ? { type: "json", data: data }
-                                : { type: "text", text: String(data || result.data || result) },
+                                : { type: "text", text: JSON.stringify(data || result.data || result) },
                         ],
                     },
                 };
