@@ -186,7 +186,7 @@ function ListPengaduan({ status }: { status: StatusKey }) {
           </Stack>
         </Flex>
       ) : (
-        list.map((v: any) => (
+        list?.map((v: any) => (
           <Card
             key={v.id}
             radius="lg"

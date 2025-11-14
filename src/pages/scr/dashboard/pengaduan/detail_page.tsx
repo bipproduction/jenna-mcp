@@ -67,12 +67,11 @@ function DetailDataPengaduan() {
         fileName: "57d5ce89-7d18-4244-9f4c-ca21b70adb7e",
       },
     });
-    console.error('client',res)
+    console.error("client", res);
     // const blob = await res.data?.blob();
     // setImageSrc(URL.createObjectURL(blob!));
     // openModalImage();
   }
-
 
   return (
     <>

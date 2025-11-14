@@ -13,14 +13,14 @@ import {
   NavLink,
   Stack,
   Table,
-  Title
+  Title,
 } from "@mantine/core";
 import {
   IconBuildingBank,
   IconCategory2,
   IconMailSpark,
   IconUserCog,
-  IconUsersGroup
+  IconUsersGroup,
 } from "@tabler/icons-react";
 import { useLocation } from "react-router-dom";
 

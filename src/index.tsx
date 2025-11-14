@@ -7,6 +7,7 @@ import { apiAuth } from "./server/middlewares/apiAuth";
 import AduanRoute from "./server/routes/aduan_route";
 import ApiKeyRoute from "./server/routes/apikey_route";
 import Auth from "./server/routes/auth_route";
+import ConfigurationDesaRoute from "./server/routes/configuration_desa_route";
 import CredentialRoute from "./server/routes/credential_route";
 import DarmasabaRoute from "./server/routes/darmasaba_route";
 import LayananRoute from "./server/routes/layanan_route";
@@ -15,7 +16,7 @@ import PelayananRoute from "./server/routes/pelayanan_surat_route";
 import PengaduanRoute from "./server/routes/pengaduan_route";
 import TestRoute from "./server/routes/test";
 import UserRoute from "./server/routes/user_route";
-import ConfigurationDesaRoute from "./server/routes/configuration_desa_route";
+import WargaRoute from "./server/routes/warga_route";
 
 const Docs = new Elysia({
   tags: ["docs"],
@@ -32,6 +33,7 @@ const Api = new Elysia({
   .use(PengaduanRoute)
   .use(PelayananRoute)
   .use(ConfigurationDesaRoute)
+  .use(WargaRoute)
   .use(TestRoute)
   .use(apiAuth)
   .use(ApiKeyRoute)
