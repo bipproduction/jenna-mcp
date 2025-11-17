@@ -17,7 +17,7 @@ import {
   Textarea,
   Title,
 } from "@mantine/core";
-import { useDisclosure, useShallowEffect } from "@mantine/hooks";
+import { useDisclosure } from "@mantine/hooks";
 import {
   IconAlignJustified,
   IconCategory,
@@ -28,53 +28,68 @@ import {
   IconPhotoScan,
   IconUser,
 } from "@tabler/icons-react";
+import _ from "lodash";
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import useSwr from "swr";
+import { useShallowEffect } from "@mantine/hooks";
 
 export default function DetailPengaduanPage() {
   const { search } = useLocation();
   const query = new URLSearchParams(search);
   const id = query.get("id");
+  const { data, mutate, isLoading } = useSwr("/", () =>
+    apiFetch.api.pengaduan.detail.get({
+      query: {
+        id: id!,
+      },
+    }),
+  );
+
+  useShallowEffect(() => {
+    mutate();
+  }, []);
 
   return (
     <Container size="xl" py="xl" w={"100%"}>
       <Grid>
         <Grid.Col span={8}>
           <Stack gap={"xl"}>
-            <DetailDataPengaduan />
-            <DetailDataHistori />
+            <DetailDataPengaduan data={data?.data?.pengaduan} />
+            <DetailDataHistori data={data?.data?.history} />
           </Stack>
         </Grid.Col>
         <Grid.Col span={4}>
-          <DetailUserPengaduan />
+          <DetailUserPengaduan data={data?.data?.warga} />
         </Grid.Col>
       </Grid>
     </Container>
   );
 }
 
-function DetailDataPengaduan() {
+function DetailDataPengaduan({ data }: { data: any }) {
   const [opened, { open, close }] = useDisclosure(false);
   const [catModal, setCatModal] = useState<"tolak" | "terima">("tolak");
   const [imageSrc, setImageSrc] = useState<string | null>(null);
   const [openedModalImage, { open: openModalImage, close: closeModalImage }] =
     useDisclosure(false);
 
-  async function handleLihatGambar() {
-    const res = await apiFetch.api.pengaduan.image.get({
-      query: {
-        fileName: "57d5ce89-7d18-4244-9f4c-ca21b70adb7e",
-      },
-    });
-    console.error("client", res);
-    // const blob = await res.data?.blob();
-    // setImageSrc(URL.createObjectURL(blob!));
-    // openModalImage();
-  }
+  // async function handleLihatGambar() {
+  //   const res = await apiFetch.api.pengaduan.image.get({
+  //     query: {
+  //       fileName: "57d5ce89-7d18-4244-9f4c-ca21b70adb7e",
+  //     },
+  //   });
+  //   console.error("client", res);
+  //   // const blob = await res.data?.blob();
+  //   // setImageSrc(URL.createObjectURL(blob!));
+  //   // openModalImage();
+  // }
 
   return (
     <>
+
+      {/* MODAL KONFIRMASI */}
       <Modal
         opened={opened}
         onClose={close}
@@ -115,6 +130,8 @@ function DetailDataPengaduan() {
         </Stack>
       </Modal>
 
+
+      {/* MODAL GAMBAR */}
       <Modal
         opened={openedModalImage}
         onClose={closeModalImage}
@@ -143,17 +160,27 @@ function DetailDataPengaduan() {
                 Pengaduan
               </Title>
               <Title order={4} c="dimmed">
-                #PGf-2345-33
+                #{data?.noPengaduan}
               </Title>
             </Group>
             <Badge
               size="xl"
               variant="light"
               radius="sm"
-              color={"yellow"}
+              color={
+                data?.status === "diterima"
+                  ? "green"
+                  : data?.status === "ditolak"
+                    ? "red"
+                    : data?.status === "selesai"
+                      ? "blue"
+                      : data?.status === "dikerjakan"
+                        ? "purple"
+                        : "yellow"
+              }
               style={{ textTransform: "none" }}
             >
-              antrian
+              {data?.status}
             </Badge>
           </Flex>
           <Divider my={0} />
@@ -166,7 +193,7 @@ function DetailDataPengaduan() {
                     <Text size="md">Judul</Text>
                   </Group>
                   <Text size="md" c={"white"}>
-                    Judul Pengaduan
+                    {_.upperFirst(data?.title)}
                   </Text>
                 </Flex>
                 <Flex direction={"column"} justify="flex-start">
@@ -175,7 +202,7 @@ function DetailDataPengaduan() {
                     <Text size="md">Lokasi</Text>
                   </Group>
                   <Text size="md" c="white">
-                    fwef
+                    {_.upperFirst(data?.location)}
                   </Text>
                 </Flex>
               </Stack>
@@ -188,7 +215,7 @@ function DetailDataPengaduan() {
                     <Text size="md">Kategori</Text>
                   </Group>
                   <Text size="md" c="white">
-                    fwef
+                    {_.upperFirst(data?.category)}
                   </Text>
                 </Flex>
                 <Flex direction={"column"} justify="flex-start">
@@ -196,7 +223,7 @@ function DetailDataPengaduan() {
                     <IconPhotoScan size={20} />
                     <Text size="md">Gambar</Text>
                   </Group>
-                  <Anchor href="#" onClick={handleLihatGambar}>
+                  <Anchor href="#" onClick={() => { }}>
                     Lihat Gambar
                   </Anchor>
                 </Flex>
@@ -210,24 +237,22 @@ function DetailDataPengaduan() {
                     <Text size="md">Detail</Text>
                   </Group>
                   <Text size="md" c="white">
-                    Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                    Illum, corporis iusto. Suscipit veritatis quas, non nobis
-                    fuga, laudantium accusantium tempora sint aliquid architecto
-                    totam esse eum excepturi nostrum fugiat ut.
+                    {_.upperFirst(data?.detail)}
                   </Text>
                 </Flex>
-                <Flex direction={"column"} justify="flex-start">
-                  <Group gap="xs">
-                    <IconInfoTriangle size={20} />
-                    <Text size="md">Keterangan</Text>
-                  </Group>
-                  <Text size="md" c={"white"}>
-                    Lorem ipsum dolor, sit amet consectetur adipisicing elit. At
-                    fugiat eligendi nesciunt dolore? Maiores a cumque vitae
-                    suscipit incidunt quos beatae modi, vel, id ullam quae
-                    voluptas, deserunt quas placeat.
-                  </Text>
-                </Flex>
+                {
+                  data?.keterangan && (
+                    <Flex direction={"column"} justify="flex-start">
+                      <Group gap="xs">
+                        <IconInfoTriangle size={20} />
+                        <Text size="md">Keterangan</Text>
+                      </Group>
+                      <Text size="md" c={"white"}>
+                        {_.upperFirst(data?.keterangan)}
+                      </Text>
+                    </Flex>
+                  )
+                }
               </Stack>
             </Grid.Col>
             <Grid.Col span={12}>
@@ -259,23 +284,7 @@ function DetailDataPengaduan() {
   );
 }
 
-function DetailDataHistori() {
-  const elements = [
-    { position: 6, mass: 12.011, symbol: "C", name: "Carbon" },
-    { position: 7, mass: 14.007, symbol: "N", name: "Nitrogen" },
-    { position: 39, mass: 88.906, symbol: "Y", name: "Yttrium" },
-    { position: 56, mass: 137.33, symbol: "Ba", name: "Barium" },
-    { position: 58, mass: 140.12, symbol: "Ce", name: "Cerium" },
-  ];
-
-  const rows = elements.map((element) => (
-    <Table.Tr key={element.name}>
-      <Table.Td>{element.position}</Table.Td>
-      <Table.Td>{element.name}</Table.Td>
-      <Table.Td>{element.symbol}</Table.Td>
-      <Table.Td>{element.mass}</Table.Td>
-    </Table.Tr>
-  ));
+function DetailDataHistori({ data }: { data: any }) {
   return (
     <Card
       radius="md"
@@ -304,33 +313,25 @@ function DetailDataHistori() {
               <Table.Th>User</Table.Th>
             </Table.Tr>
           </Table.Thead>
-          <Table.Tbody>{rows}</Table.Tbody>
+          <Table.Tbody>
+            {
+              data?.map((item: any) => (
+                <Table.Tr key={item.id}>
+                  <Table.Td>{item.createdAt}</Table.Td>
+                  <Table.Td>{item.deskripsi}</Table.Td>
+                  <Table.Td>{item.status}</Table.Td>
+                  <Table.Td>{item.user}</Table.Td>
+                </Table.Tr>
+              ))
+            }
+          </Table.Tbody>
         </Table>
       </Stack>
     </Card>
   );
 }
 
-function DetailUserPengaduan() {
-  const [page, setPage] = useState(1);
-  const [value, setValue] = useState("");
-  const { data, mutate, isLoading } = useSwr("/", () =>
-    apiFetch.api.pengaduan.list.get({
-      query: {
-        status,
-        search: value,
-        take: "",
-        page: "",
-      },
-    }),
-  );
-
-  useShallowEffect(() => {
-    mutate();
-  }, [status, value]);
-
-  const list = data?.data || [];
-
+function DetailUserPengaduan({ data }: { data: any }) {
   return (
     <Card
       radius="md"
@@ -359,7 +360,7 @@ function DetailUserPengaduan() {
               <Text size="md">Nama</Text>
             </Group>
             <Text size="md" c={"white"}>
-              Amalia Dwi Yustiani
+              {data?.name}
             </Text>
           </Group>
           <Group justify="space-between">
@@ -368,7 +369,7 @@ function DetailUserPengaduan() {
               <Text size="md">Telepon</Text>
             </Group>
             <Text size="md" c="white">
-              08123456789
+              {data?.phone}
             </Text>
           </Group>
           <Group justify="space-between">
@@ -377,7 +378,7 @@ function DetailUserPengaduan() {
               <Text size="md">Jumlah Pengaduan</Text>
             </Group>
             <Text size="md" c="white">
-              10
+              {data?.pengaduan}
             </Text>
           </Group>
           <Group justify="space-between">
@@ -386,7 +387,7 @@ function DetailUserPengaduan() {
               <Text size="md">Jumlah Pelayanan Surat</Text>
             </Group>
             <Text size="md" c="white">
-              10
+              {data?.pelayanan}
             </Text>
           </Group>
         </Stack>
