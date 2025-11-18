@@ -278,7 +278,7 @@ Respon:
       })
 
       if (!pengaduan) {
-         throw new Error("gagal membuat pengaduan")
+         return { success: false, message: 'gagal update status pengaduan' }
       }
 
       if (status === "diterima") {

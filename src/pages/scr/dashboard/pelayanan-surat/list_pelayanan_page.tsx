@@ -15,16 +15,15 @@ import {
 } from "@mantine/core";
 import { useShallowEffect } from "@mantine/hooks";
 import {
-  IconAlignJustified,
   IconClockHour3,
   IconFileSad,
-  IconMapPin,
   IconSearch,
+  IconUser
 } from "@tabler/icons-react";
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import useSwr from "swr";
-import { proxy } from "valtio";
+import { proxy, subscribe } from "valtio";
 
 const state = proxy({ reload: "" });
 function reloadState() {
@@ -49,14 +48,14 @@ export default function PelayananSuratListPage() {
 function TabListPelayananSurat({ status }: { status: string }) {
   const navigate = useNavigate();
   const dataCount = useSwr("/pelayanan-surat/count", () =>
-    apiFetch.api.pengaduan.count.get().then((res) => res.data),
+    apiFetch.api.pelayanan.count.get().then((res) => res.data),
   );
 
   return (
     <Tabs defaultValue={status || "semua"} color="teal">
       <Tabs.List grow>
         <Tabs.Tab
-          value="all"
+          value="semua"
           onClick={() => {
             navigate("?status=semua");
           }}
@@ -118,20 +117,28 @@ type StatusKey =
 function ListPelayananSurat({ status }: { status: StatusKey }) {
   const [page, setPage] = useState(1);
   const [value, setValue] = useState("");
-  const { data, mutate, isLoading } = useSwr("/", () =>
-    apiFetch.api.pengaduan.list.get({
+  const { data, mutate, isLoading } = useSwr("/", async () => {
+    const res = await apiFetch.api.pelayanan.list.get({
       query: {
         status,
         search: value,
         take: "",
         page: "",
       },
-    }),
-  );
+    });
+
+    return Array.isArray(res?.data) ? res.data : []; // ⬅ paksa return array
+  });
 
   useShallowEffect(() => {
     mutate();
   }, [status, value]);
+
+
+  useShallowEffect(() => {
+    const unsubscribe = subscribe(state, () => mutate());
+    return () => unsubscribe();
+  }, []);
 
   const navigate = useNavigate();
 
@@ -147,19 +154,19 @@ function ListPelayananSurat({ status }: { status: StatusKey }) {
         }}
       >
         <Text size="sm" c="dimmed">
-          Loading pengaduan...
+          Loading pelayanan surat...
         </Text>
       </Card>
     );
 
-  const list = data?.data || [];
+  const list = data || [];
 
   return (
     <Stack gap="xl">
       <Group grow>
         <Input
           value={value}
-          placeholder="Cari pengaduan..."
+          placeholder="Cari pengajuan..."
           onChange={(event) => setValue(event.currentTarget.value)}
           leftSection={<IconSearch size={16} />}
           rightSectionPointerEvents="all"
@@ -204,11 +211,11 @@ function ListPelayananSurat({ status }: { status: StatusKey }) {
               <Flex align="center" justify="space-between">
                 <Flex direction={"column"}>
                   <Title order={3} c="gray.2">
-                    {v.title}
+                    {v.category}
                   </Title>
                   <Group>
                     <Title order={6} c="gray.5">
-                      #{v.noPengaduan}
+                      #{v.noPengajuan}
                     </Title>
                     <Text size="sm" c="dimmed">
                       {v.updatedAt}
@@ -227,7 +234,7 @@ function ListPelayananSurat({ status }: { status: StatusKey }) {
                         : v.status === "selesai"
                           ? "blue"
                           : v.status === "dikerjakan"
-                            ? "purple"
+                            ? "gray"
                             : "yellow"
                   }
                   style={{ textTransform: "none" }}
@@ -241,28 +248,19 @@ function ListPelayananSurat({ status }: { status: StatusKey }) {
                   <Group gap="xs">
                     <IconClockHour3 size={20} color="white" />
                     <Text size="md" c="white">
-                      Tanggal Aduan
+                      Tanggal Ajuan
                     </Text>
                   </Group>
                   <Text size="md">{v.createdAt}</Text>
                 </Flex>
                 <Flex direction={"column"} justify="flex-start">
                   <Group gap="xs">
-                    <IconMapPin size={20} color="white" />
+                    <IconUser size={20} color="white" />
                     <Text size="md" c="white">
-                      Lokasi
+                      Warga
                     </Text>
                   </Group>
-                  <Text size="md">{v.location}</Text>
-                </Flex>
-                <Flex direction={"column"} justify="flex-start">
-                  <Group gap="xs">
-                    <IconAlignJustified size={20} color="white" />
-                    <Text size="md" c="white">
-                      Detail
-                    </Text>
-                  </Group>
-                  <Text size="md">{v.detail}</Text>
+                  <Text size="md">{v.warga}</Text>
                 </Flex>
               </Stack>
             </Stack>
