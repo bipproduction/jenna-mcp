@@ -317,7 +317,7 @@ const PelayananRoute = new Elysia({
          })
 
          if (!cariCategory) {
-            throw new Error("kategori pelayanan surat tidak ditemukan")
+            return { success: false, message: 'kategori pelayanan surat tidak ditemukan' }
          } else {
             idCategoryFix = cariCategory.id
          }
