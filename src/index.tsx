@@ -17,6 +17,7 @@ import PengaduanRoute from "./server/routes/pengaduan_route";
 import TestPengaduanRoute from "./server/routes/test_pengaduan";
 import UserRoute from "./server/routes/user_route";
 import WargaRoute from "./server/routes/warga_route";
+import SuratRoute from "./server/routes/surat_route";
 
 const Docs = new Elysia({
   tags: ["docs"],
@@ -34,6 +35,7 @@ const Api = new Elysia({
   .use(PelayananRoute)
   .use(ConfigurationDesaRoute)
   .use(WargaRoute)
+  .use(SuratRoute)
   .use(TestPengaduanRoute)
   .use(apiAuth)
   .use(ApiKeyRoute)
