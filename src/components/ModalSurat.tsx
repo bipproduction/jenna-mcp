@@ -6,9 +6,12 @@ import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import { useRef } from "react";
 import useSWR from "swr";
+import SKKelahiran from "./surat/SKKelahiran";
+import SKKelakuanBaik from "./surat/SKKelakuanBaik";
+import SKPenghasilan from "./surat/SKPenghasilan";
+import SKTidakMampu from "./surat/SKTidakMampu";
 import SKUsaha from "./surat/SKUsaha";
 import SKYatim from "./surat/SKYatimPiatu";
-import SKTidakMampu from "./surat/SKTidakMampu";
 
 export default function ModalSurat({ open, onClose, surat }: { open: boolean, onClose: () => void, surat: string }) {
    const A4Style = {
@@ -99,8 +102,21 @@ export default function ModalSurat({ open, onClose, surat }: { open: boolean, on
          >
             <div ref={hiddenRef} style={A4Style}>
                {
-                  data && data.data && data.data.surat.idCategory == "skusaha"
-                     ? <SKTidakMampu data={data.data} />
+                  data && data.data
+                     ? data.data.surat.idCategory == "skusaha"
+                        ? <SKUsaha data={data.data} />
+                        : data.data.surat.idCategory == "skkelahiran"
+                           ? <SKKelahiran data={data.data} />
+                           : data.data.surat.idCategory == "skkelakuanbaik"
+                              ? <SKKelakuanBaik data={data.data} />
+                              : data.data.surat.idCategory == "skpenghasilan"
+                                 ? <SKPenghasilan data={data.data} />
+                                 : data.data.surat.idCategory == "sktidakmampu"
+                                    ? <SKTidakMampu data={data.data} />
+                                    : data.data.surat.idCategory == "skyatimpiatu"
+                                       ? <SKYatim data={data.data} />
+                                       : <></>
+
                      : <></>
                }
             </div>
