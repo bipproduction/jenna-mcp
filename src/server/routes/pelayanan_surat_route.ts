@@ -170,6 +170,17 @@ const PelayananRoute = new Elysia({
          }
       })
 
+      const dataSurat = await prisma.suratPelayanan.findFirst({
+         where: {
+            idPengajuanLayanan: data?.id,
+            isActive: true
+         },
+         select: {
+            id: true,
+            idCategory: true,
+         }
+      })
+
       const dataSyarat = await prisma.syaratDokumenPelayanan.findMany({
          where: {
             idPengajuanLayanan: data?.id,
@@ -266,6 +277,7 @@ const PelayananRoute = new Elysia({
          status: data?.status,
          createdAt: data?.createdAt,
          updatedAt: data?.updatedAt,
+         idSurat: dataSurat?.id,
       }
 
       const datafix = {
@@ -275,7 +287,6 @@ const PelayananRoute = new Elysia({
          syaratDokumen: dataSyaratFix,
          dataText: dataTextFix,
       }
-
       return datafix
    }, {
       query: t.Object({
