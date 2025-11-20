@@ -18,13 +18,17 @@ import { useDisclosure, useShallowEffect } from "@mantine/hooks";
 import { IconEdit } from "@tabler/icons-react";
 import { useState } from "react";
 import useSWR from "swr";
+import ModalFile from "./ModalFile";
 import notification from "./notificationGlobal";
+import _ from "lodash";
 
 export default function DesaSetting() {
   const [btnDisable, setBtnDisable] = useState(false);
   const [btnLoading, setBtnLoading] = useState(false);
   const [opened, { open, close }] = useDisclosure(false);
   const [img, setImg] = useState<any>()
+  const [openedPreview, setOpenedPreview] = useState(false);
+  const [viewImg, setViewImg] = useState("");
   const { data, mutate, isLoading } = useSWR("/", () =>
     apiFetch.api["configuration-desa"].list.get(),
   );
@@ -95,11 +99,7 @@ export default function DesaSetting() {
   }
 
 
-  function chooseEdit({
-    data,
-  }: {
-    data: { id: string; value: string; name: string };
-  }) {
+  function chooseEdit({ data }: { data: { id: string; value: string; name: string }; }) {
     setDataEdit(data);
     open();
   }
@@ -173,6 +173,12 @@ export default function DesaSetting() {
         </Stack>
       </Modal>
 
+      <ModalFile
+        open={openedPreview && !_.isEmpty(viewImg)}
+        onClose={() => setOpenedPreview(false)}
+        folder="syarat-dokumen"
+        fileName={viewImg}
+      />
 
       <Stack gap={"md"}>
         <Flex align="center" justify="space-between">
@@ -198,7 +204,7 @@ export default function DesaSetting() {
                     {
                       v.name == "TTD"
                         ?
-                        <Anchor href="https://mantine.dev/" target="_blank" underline="always">
+                        <Anchor href="#" onClick={() => { setViewImg(v.value); setOpenedPreview(true); }} underline="always">
                           Lihat
                         </Anchor>
                         :
