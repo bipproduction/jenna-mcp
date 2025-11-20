@@ -4,16 +4,10 @@ import KategoriPengaduan from "@/components/KategoriPengaduan";
 import ProfileUser from "@/components/ProfileUser";
 import UserSetting from "@/components/UserSetting";
 import {
-  Button,
   Card,
   Container,
-  Divider,
-  Flex,
   Grid,
-  NavLink,
-  Stack,
-  Table,
-  Title,
+  NavLink
 } from "@mantine/core";
 import {
   IconBuildingBank,
