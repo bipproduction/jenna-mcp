@@ -19,7 +19,7 @@ export default function SKTidakMampu({ data }: { data: any }) {
             </div>
 
             {/* DATA PEJABAT */}
-            <div style={{ marginLeft: "20px" }}>
+            <div>
 
                <Row label="Nama" value={data.setting.perbekelNama} />
                <Row label="Alamat" value={data.setting.desaAlamat} />
@@ -32,7 +32,7 @@ export default function SKTidakMampu({ data }: { data: any }) {
             <div>Dengan ini menerangkan bahwa:</div>
 
             {/* DATA WARGA */}
-            <div style={{ marginLeft: "20px" }}>
+            <div>
 
                <Row label="Nama" value={getValue("nama")} />
                <Row label="Tempat Tgl Lahir" value={getValue("tempat tanggal lahir")} />
@@ -61,7 +61,7 @@ export default function SKTidakMampu({ data }: { data: any }) {
                <div style={{ textAlign: "center" }}>
                   {data.setting.desaNama}, {data.surat.createdAt} <br /><br /><br />
 
-                  <b><u>{data.setting.perbekelNama}</u></b><br />
+                  <u>{data.setting.perbekelNama}</u><br />
                   {data.setting.perbekelJabatan + " " + data.setting.desaNama}
                </div>
             </div>

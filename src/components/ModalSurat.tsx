@@ -6,9 +6,14 @@ import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import { useRef } from "react";
 import useSWR from "swr";
+import SKBedaBiodataDiri from "./surat/SKBedaBiodataDiri";
+import SKBelumKawin from "./surat/SKBelumKawin";
+import SKDomisiliOrganisasi from "./surat/SKDomisiliOrganisasi";
 import SKKelahiran from "./surat/SKKelahiran";
 import SKKelakuanBaik from "./surat/SKKelakuanBaik";
+import SKKematian from "./surat/SKKematian";
 import SKPenghasilan from "./surat/SKPenghasilan";
+import SKTempatUsaha from "./surat/SKTempatUsaha";
 import SKTidakMampu from "./surat/SKTidakMampu";
 import SKUsaha from "./surat/SKUsaha";
 import SKYatim from "./surat/SKYatimPiatu";
@@ -115,8 +120,17 @@ export default function ModalSurat({ open, onClose, surat }: { open: boolean, on
                                     ? <SKTidakMampu data={data.data} />
                                     : data.data.surat.idCategory == "skyatimpiatu"
                                        ? <SKYatim data={data.data} />
-                                       : <></>
-
+                                       : data.data.surat.idCategory == "skdomisiliorganisasi"
+                                          ? <SKDomisiliOrganisasi data={data.data} />
+                                          : data.data.surat.idCategory == "skbedabiodata"
+                                             ? <SKBedaBiodataDiri data={data.data} />
+                                             : data.data.surat.idCategory == "sktempatusaha"
+                                                ? <SKTempatUsaha data={data.data} />
+                                                : data.data.surat.idCategory == "skbelumkawin"
+                                                   ? <SKBelumKawin data={data.data} />
+                                                   : data.data.surat.idCategory == "skkematian"
+                                                      ? <SKKematian data={data.data} />
+                                                      : <></>
                      : <></>
                }
             </div>
