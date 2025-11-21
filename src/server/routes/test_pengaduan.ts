@@ -21,7 +21,6 @@ const TestPengaduanRoute = new Elysia({
             }
         })
 
-
         return { data }
     }, {
         detail: {
@@ -88,7 +87,7 @@ const TestPengaduanRoute = new Elysia({
                 title: judulPengaduan,
                 detail: detailPengaduan,
                 idCategory: idCategoryFix,
-                idWarga: "",
+                idWarga: "malik",
                 location: lokasi,
                 image: "",
                 noPengaduan,
