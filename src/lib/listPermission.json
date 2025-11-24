@@ -27,8 +27,16 @@
           "label": "Antrian",
           "default": true,
           "children": [
-            { "key": "pengaduan.antrian.tolak", "label": "Menolak", "default": true },
-            { "key": "pengaduan.antrian.terima", "label": "Menerima", "default": true }
+            {
+              "key": "pengaduan.antrian.tolak",
+              "label": "Menolak",
+              "default": true
+            },
+            {
+              "key": "pengaduan.antrian.terima",
+              "label": "Menerima",
+              "default": true
+            }
           ]
         },
         {
@@ -36,7 +44,11 @@
           "label": "Diterima",
           "default": true,
           "children": [
-            { "key": "pengaduan.diterima.dikerjakan", "label": "Dikerjakan", "default": true }
+            {
+              "key": "pengaduan.diterima.dikerjakan",
+              "label": "Dikerjakan",
+              "default": true
+            }
           ]
         },
         {
@@ -44,7 +56,11 @@
           "label": "Dikerjakan",
           "default": true,
           "children": [
-            { "key": "pengaduan.dikerjakan.selesai", "label": "Diselesaikan", "default": true }
+            {
+              "key": "pengaduan.dikerjakan.selesai",
+              "label": "Diselesaikan",
+              "default": true
+            }
           ]
         }
       ]
@@ -64,8 +80,16 @@
           "label": "Antrian",
           "default": true,
           "children": [
-            { "key": "pelayanan.antrian.tolak", "label": "Menolak", "default": true },
-            { "key": "pelayanan.antrian.terima", "label": "Menerima", "default": true }
+            {
+              "key": "pelayanan.antrian.tolak",
+              "label": "Menolak",
+              "default": true
+            },
+            {
+              "key": "pelayanan.antrian.terima",
+              "label": "Menerima",
+              "default": true
+            }
           ]
         },
         {
@@ -73,8 +97,16 @@
           "label": "Diterima",
           "default": true,
           "children": [
-            { "key": "pelayanan.diterima.tolak", "label": "Menolak", "default": true },
-            { "key": "pelayanan.diterima.setujui", "label": "Menyetujui", "default": true }
+            {
+              "key": "pelayanan.diterima.tolak",
+              "label": "Menolak",
+              "default": true
+            },
+            {
+              "key": "pelayanan.diterima.setujui",
+              "label": "Menyetujui",
+              "default": true
+            }
           ]
         }
       ]
@@ -101,9 +133,21 @@
           "label": "Profile",
           "default": true,
           "children": [
-            { "key": "setting.profile.view", "label": "View", "default": true },
-            { "key": "setting.profile.edit", "label": "Edit", "default": true },
-            { "key": "setting.profile.password", "label": "Ubah Password", "default": true }
+            {
+              "key": "setting.profile.view",
+              "label": "View",
+              "default": true
+            },
+            {
+              "key": "setting.profile.edit",
+              "label": "Edit",
+              "default": true
+            },
+            {
+              "key": "setting.profile.password",
+              "label": "Ubah Password",
+              "default": true
+            }
           ]
         },
         {
@@ -111,10 +155,26 @@
           "label": "User",
           "default": true,
           "children": [
-            { "key": "setting.user.view", "label": "View List", "default": true },
-            { "key": "setting.user.tambah", "label": "Tambah", "default": true },
-            { "key": "setting.user.edit", "label": "Edit", "default": true },
-            { "key": "setting.user.delete", "label": "Delete", "default": true }
+            {
+              "key": "setting.user.view",
+              "label": "View List",
+              "default": true
+            },
+            {
+              "key": "setting.user.tambah",
+              "label": "Tambah",
+              "default": true
+            },
+            {
+              "key": "setting.user.edit",
+              "label": "Edit",
+              "default": true
+            },
+            {
+              "key": "setting.user.delete",
+              "label": "Delete",
+              "default": true
+            }
           ]
         },
         {
@@ -122,10 +182,26 @@
           "label": "User Role",
           "default": true,
           "children": [
-            { "key": "setting.user_role.view", "label": "View List", "default": true },
-            { "key": "setting.user_role.tambah", "label": "Tambah", "default": true },
-            { "key": "setting.user_role.edit", "label": "Edit", "default": true },
-            { "key": "setting.user_role.delete", "label": "Delete", "default": true }
+            {
+              "key": "setting.user_role.view",
+              "label": "View List",
+              "default": true
+            },
+            {
+              "key": "setting.user_role.tambah",
+              "label": "Tambah",
+              "default": true
+            },
+            {
+              "key": "setting.user_role.edit",
+              "label": "Edit",
+              "default": true
+            },
+            {
+              "key": "setting.user_role.delete",
+              "label": "Delete",
+              "default": true
+            }
           ]
         },
         {
@@ -133,10 +209,26 @@
           "label": "Kategori Pengaduan",
           "default": true,
           "children": [
-            { "key": "setting.kategori_pengaduan.view", "label": "View List", "default": true },
-            { "key": "setting.kategori_pengaduan.tambah", "label": "Tambah", "default": true },
-            { "key": "setting.kategori_pengaduan.edit", "label": "Edit", "default": true },
-            { "key": "setting.kategori_pengaduan.delete", "label": "Delete", "default": true }
+            {
+              "key": "setting.kategori_pengaduan.view",
+              "label": "View List",
+              "default": true
+            },
+            {
+              "key": "setting.kategori_pengaduan.tambah",
+              "label": "Tambah",
+              "default": true
+            },
+            {
+              "key": "setting.kategori_pengaduan.edit",
+              "label": "Edit",
+              "default": true
+            },
+            {
+              "key": "setting.kategori_pengaduan.delete",
+              "label": "Delete",
+              "default": true
+            }
           ]
         },
         {
@@ -144,11 +236,31 @@
           "label": "Kategori Pelayanan Surat",
           "default": true,
           "children": [
-            { "key": "setting.kategori_pelayanan.view", "label": "View List", "default": true },
-            { "key": "setting.kategori_pelayanan.detail", "label": "View Detail", "default": true },
-            { "key": "setting.kategori_pelayanan.tambah", "label": "Tambah", "default": true },
-            { "key": "setting.kategori_pelayanan.edit", "label": "Edit", "default": true },
-            { "key": "setting.kategori_pelayanan.delete", "label": "Delete", "default": true }
+            {
+              "key": "setting.kategori_pelayanan.view",
+              "label": "View List",
+              "default": true
+            },
+            {
+              "key": "setting.kategori_pelayanan.detail",
+              "label": "View Detail",
+              "default": true
+            },
+            {
+              "key": "setting.kategori_pelayanan.tambah",
+              "label": "Tambah",
+              "default": true
+            },
+            {
+              "key": "setting.kategori_pelayanan.edit",
+              "label": "Edit",
+              "default": true
+            },
+            {
+              "key": "setting.kategori_pelayanan.delete",
+              "label": "Delete",
+              "default": true
+            }
           ]
         },
         {
@@ -156,8 +268,16 @@
           "label": "Desa",
           "default": true,
           "children": [
-            { "key": "setting.desa.view", "label": "View List", "default": true },
-            { "key": "setting.desa.edit", "label": "Edit", "default": true }
+            {
+              "key": "setting.desa.view",
+              "label": "View List",
+              "default": true
+            },
+            {
+              "key": "setting.desa.edit",
+              "label": "Edit",
+              "default": true
+            }
           ]
         }
       ]
@@ -166,13 +286,25 @@
       "key": "api_key",
       "label": "API Key",
       "default": true,
-      "children": []
+      "children": [
+        {
+          "key": "api_key.view",
+          "label": "View List",
+          "default": true
+        }
+      ]
     },
     {
       "key": "credential",
       "label": "Credential",
       "default": true,
-      "children": []
+      "children": [
+        {
+          "key": "credential.viewØ",
+          "label": "View List",
+          "default": true
+        }
+      ]
     }
   ]
 }
