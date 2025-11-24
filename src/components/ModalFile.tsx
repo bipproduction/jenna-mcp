@@ -64,7 +64,7 @@ export default function ModalFile({ open, onClose, folder, fileName }: { open: b
          {viewFile && (
             <>
                {typeFile == "pdf" ? (
-                  <embed src={viewFile} type="application/pdf" width="100%" height="100%" />
+                  <embed src={viewFile} type="application/pdf" width="100%" height="950" />
                ) : (
                   <Image
                      radius="md"
