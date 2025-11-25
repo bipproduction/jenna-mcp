@@ -197,7 +197,7 @@ export default function UserRoleSetting({ permissions }: { permissions: JsonValu
             size={"lg"}
          >
             <Stack gap="ld">
-               <Input.Wrapper label="Edit Kategori">
+               <Input.Wrapper label="Nama Role">
                   <Input
                      value={dataEdit.name}
                      onChange={(e) =>
@@ -245,7 +245,7 @@ export default function UserRoleSetting({ permissions }: { permissions: JsonValu
          >
             <Stack gap="ld">
                <Input.Wrapper
-                  label="Nama"
+                  label="Nama Role"
                   description=""
                   error={error.name ? "Field is required" : ""}
                >
