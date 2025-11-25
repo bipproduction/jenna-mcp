@@ -149,7 +149,6 @@ const PengaduanRoute = new Elysia({
          },
          update: {
             name: namaWarga,
-            phone: nomorHP,
          },
          select: {
             id: true
