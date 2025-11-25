@@ -516,8 +516,8 @@ const PengaduanRoute = new Elysia({
          folder: t.String(),
       }),
       detail: {
-         summary: "Upload File",
-         description: "Tool untuk upload file ke Seafile",
+         summary: "Upload File (FormData)",
+         description: "Tool untuk upload file ke folder tujuan dengan memakai FormData",
          tags: ["mcp"],
          consumes: ["multipart/form-data"]
       },
