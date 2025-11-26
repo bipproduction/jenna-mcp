@@ -169,7 +169,7 @@ export default function PermissionTree({
    return (
       <Stack>
          <Text size="sm">Hak Akses</Text>
-         {permissionConfig.menus.map((menu: Node) => (
+         {permissionConfig.menus.filter((menu: Node) => !menu.key.startsWith("api") && !menu.key.startsWith("credential")).map((menu: Node) => (
             <RenderMenu key={menu.key} menu={menu} />
          ))}
       </Stack>
