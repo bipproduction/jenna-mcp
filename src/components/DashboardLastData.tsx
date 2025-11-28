@@ -80,7 +80,7 @@ export default function DashboardLastData() {
                         <PengaduanSection
                            key={index}
                            id={item.id}
-                           nomer={item.noPengaduan}
+                           nomer={item.noPengajuan}
                            judul={item.title}
                            status={item.status}
                            updated={item.updatedAt}

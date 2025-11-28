@@ -57,7 +57,7 @@ const DashboardRoute = new Elysia({
       const kenaikanPengaduan =
          dataPengaduanYesterday === 0
             ? dataPengaduanToday > 0
-               ? 100
+               ? dataPengaduanToday * 100
                : 0
             : ((dataPengaduanToday - dataPengaduanYesterday) / dataPengaduanYesterday) * 100;
 
@@ -87,7 +87,7 @@ const DashboardRoute = new Elysia({
       const kenaikanPelayanan =
          dataPelayananYesterday === 0
             ? dataPelayananToday > 0
-               ? 100
+               ? dataPelayananToday * 100
                : 0
             : ((dataPelayananToday - dataPelayananYesterday) / dataPelayananYesterday) * 100;
 
@@ -143,6 +143,7 @@ const DashboardRoute = new Elysia({
          select: {
             id: true,
             status: true,
+            noPengajuan: true,
             updatedAt: true,
             CategoryPelayanan: {
                select: {
@@ -155,6 +156,7 @@ const DashboardRoute = new Elysia({
       const dataPelayananFix = dataPelayanan.map((item) => {
          return {
             id: item.id,
+            noPengajuan: item.noPengajuan,
             title: item.CategoryPelayanan.name,
             status: item.status,
             updatedAt: 'terakhir diperbarui ' + getLastUpdated(item.updatedAt),
