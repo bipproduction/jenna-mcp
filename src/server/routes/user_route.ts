@@ -164,6 +164,10 @@ const UserRoute = new Elysia({
         const dataFix = data.map((item: any) => ({
             ..._.omit(item, ["Role"]),
             nameRole: item.Role?.name,
+            name: String(item.name),
+            phone: String(item.phone),
+            email: String(item.email),
+            roleId: String(item.roleId),
         }))
 
         return dataFix
