@@ -142,7 +142,6 @@ function DetailDataPengajuan({ data, syaratDokumen, dataText, onAction }: { data
       <ModalFile
         open={openedPreviewFile && !_.isEmpty(viewImg)}
         onClose={() => {
-          console.log('close')
           setOpenedPreviewFile(false)
         }}
         folder="syarat-dokumen"
