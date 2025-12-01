@@ -5,7 +5,7 @@ import { v4 as uuidv4 } from "uuid"
 import { getLastUpdated } from "../lib/get-last-updated"
 import { mimeToExtension } from "../lib/mimetypeToExtension"
 import { generateNoPengaduan } from "../lib/no-pengaduan"
-import { normalizePhoneNumber } from "../lib/normalizePhone"
+import { isValidPhone, normalizePhoneNumber } from "../lib/normalizePhone"
 import { prisma } from "../lib/prisma"
 import { renameFile } from "../lib/rename-file"
 import { catFile, defaultConfigSF, removeFile, uploadFile, uploadFileBase64 } from "../lib/seafile"
@@ -139,6 +139,10 @@ const PengaduanRoute = new Elysia({
          idCategoryFix = "lainnya"
       }
 
+      if (!isValidPhone(noTelepon)) {
+         return { success: false, message: 'nomor telepon tidak valid, harap masukkan nomor yang benar' }
+      }
+
       const nomorHP = normalizePhoneNumber({ phone: noTelepon })
       const dataWarga = await prisma.warga.upsert({
          where: {
@@ -216,10 +220,10 @@ const PengaduanRoute = new Elysia({
             description: "ID atau nama kategori pengaduan (contoh: kebersihan, keamanan, lainnya)"
          })),
 
-         namaWarga: t.Optional(t.String({
+         namaWarga: t.String({
             examples: ["budiman"],
             description: "Nama warga yang melapor"
-         })),
+         }),
 
          noTelepon: t.String({
             error: "Nomor telepon harus diisi",
