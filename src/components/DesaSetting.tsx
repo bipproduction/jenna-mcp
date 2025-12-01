@@ -178,8 +178,8 @@ export default function DesaSetting({ permissions }: { permissions: JsonValue[] 
       <ModalFile
         open={openedPreview && !_.isEmpty(viewImg)}
         onClose={() => setOpenedPreview(false)}
-        folder="syarat-dokumen"
-        fileName={'05903197-8eed-457c-a563-e7f420ade3ea.jpg'}
+        folder="lainnya"
+        fileName={viewImg}
       />
 
       <Stack gap={"md"}>
