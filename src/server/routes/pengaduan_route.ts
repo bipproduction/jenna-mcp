@@ -557,7 +557,7 @@ const PengaduanRoute = new Elysia({
       detail: {
          summary: "Upload File (FormData)",
          description: "Tool untuk upload file ke folder tujuan dengan memakai FormData",
-         tags: ["mcp"],
+         // tags: ["mcp"],
          consumes: ["multipart/form-data"]
       },
    })
