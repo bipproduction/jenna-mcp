@@ -520,28 +520,28 @@ const PengaduanRoute = new Elysia({
    .post("/upload-file-form-data", async ({ body }) => {
       const { file } = body;
 
-      // Validasi file
-      if (!file) {
-         return { success: false, message: "File tidak ditemukan" };
-      }
+      // // Validasi file
+      // if (!file) {
+      //    return { success: false, message: "File tidak ditemukan" };
+      // }
 
-      // Rename file
-      const renamedFile = renameFile({ oldFile: file, newName: 'random' });
+      // // Rename file
+      // const renamedFile = renameFile({ oldFile: file, newName: 'random' });
 
 
-      // Upload ke Seafile (pastikan uploadFile menerima Blob atau ArrayBuffer)
-      // const buffer = await file.arrayBuffer();
-      const result = await uploadFile(defaultConfigSF, renamedFile, 'pengaduan');
-      if (result == 'gagal') {
-         return { success: false, message: "Upload gagal" };
-      }
+      // // Upload ke Seafile (pastikan uploadFile menerima Blob atau ArrayBuffer)
+      // // const buffer = await file.arrayBuffer();
+      // const result = await uploadFile(defaultConfigSF, renamedFile, 'pengaduan');
+      // if (result == 'gagal') {
+      //    return { success: false, message: "Upload gagal" };
+      // }
 
       return {
          success: true,
-         message: "Upload berhasil",
-         filename: renamedFile.name,
-         size: renamedFile.size,
-         seafileResult: result
+         // message: "Upload berhasil",
+         // filename: renamedFile.name,
+         // size: renamedFile.size,
+         // seafileResult: result
       };
    }, {
       body: t.Object({
