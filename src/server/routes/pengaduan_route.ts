@@ -538,6 +538,12 @@ const PengaduanRoute = new Elysia({
 
       return {
          success: true,
+         file : JSON.stringify(file),
+         fileInfo: {
+            name: file.name || 'kosong',
+            size: file.size || 0,
+            type: file.type || 'kosong'
+         }
          // message: "Upload berhasil",
          // filename: renamedFile.name,
          // size: renamedFile.size,
