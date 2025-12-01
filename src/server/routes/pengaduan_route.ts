@@ -513,6 +513,44 @@ const PengaduanRoute = new Elysia({
       detail: {
          summary: "Upload File (FormData)",
          description: "Tool untuk upload file ke folder tujuan dengan memakai FormData",
+         // tags: ["mcp"],
+         consumes: ["multipart/form-data"]
+      },
+   })
+   .post("/upload-file-form-data", async ({ body }) => {
+      const { file } = body;
+
+      // Validasi file
+      if (!file) {
+         return { success: false, message: "File tidak ditemukan" };
+      }
+
+      // Rename file
+      const renamedFile = renameFile({ oldFile: file, newName: 'random' });
+
+
+      // Upload ke Seafile (pastikan uploadFile menerima Blob atau ArrayBuffer)
+      // const buffer = await file.arrayBuffer();
+      const result = await uploadFile(defaultConfigSF, renamedFile, 'pengaduan');
+      if (result == 'gagal') {
+         return { success: false, message: "Upload gagal" };
+      }
+
+      return {
+         success: true,
+         message: "Upload berhasil",
+         filename: renamedFile.name,
+         size: renamedFile.size,
+         seafileResult: result
+      };
+   }, {
+      body: t.Object({
+         file: t.Any(),
+         // folder: t.String(),
+      }),
+      detail: {
+         summary: "Upload File (FormData)",
+         description: "Tool untuk upload file ke folder tujuan dengan memakai FormData",
          tags: ["mcp"],
          consumes: ["multipart/form-data"]
       },
@@ -551,7 +589,7 @@ const PengaduanRoute = new Elysia({
       detail: {
          summary: "Upload File (Base64)",
          description: "Tool untuk upload file ke Seafile dalam format Base64",
-         tags: ["mcp"],
+         // tags: ["mcp"],
          consumes: ["multipart/form-data"]
       },
    })
