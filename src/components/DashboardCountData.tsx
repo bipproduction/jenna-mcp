@@ -21,7 +21,7 @@ export default function DashboardCountData() {
                label="Pengaduan Hari Ini"
                value={String(data?.data?.pengaduan?.today)}
                change={String(data?.data?.pengaduan?.kenaikan) + "%"}
-               color={(data?.data?.pengaduan?.kenaikan || 0) > 0 ? "teal" : "gray"}
+               color={"gray"}
             />
          </Grid.Col>
          <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
@@ -30,7 +30,7 @@ export default function DashboardCountData() {
                label="Pengajuan Surat Hari Ini"
                value={String(data?.data?.pelayanan?.today)}
                change={String(data?.data?.pelayanan?.kenaikan) + "%"}
-               color={(data?.data?.pelayanan?.kenaikan || 0) > 0 ? "teal" : "gray"}
+               color="gray"
             />
          </Grid.Col>
          <Grid.Col span={{ base: 12, sm: 6, md: 4 }}>
