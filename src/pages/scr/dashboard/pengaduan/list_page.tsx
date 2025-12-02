@@ -173,6 +173,7 @@ function ListPengaduan({ status }: { status: StatusKey }) {
   const totalPage = data?.data?.totalPages || 1;
   const pageSize = data?.data?.pageSize || 10;
   const pageNow = data?.data?.page || 1;
+  const toDate = (d: any) => new Date(d);
 
 
   return (
@@ -231,14 +232,14 @@ function ListPengaduan({ status }: { status: StatusKey }) {
               <Flex align="center" justify="space-between">
                 <Flex direction={"column"}>
                   <Title order={3} c="gray.2">
-                    {v.title.toString()}
+                    {v.title}
                   </Title>
                   <Group>
                     <Title order={6} c="gray.5">
-                      #{v.noPengaduan.toString()}
+                      #{v.noPengaduan}
                     </Title>
                     <Text size="sm" c="dimmed">
-                      {v.updatedAt.toString()}
+                      {String(v.updatedAt)}
                     </Text>
                   </Group>
                 </Flex>
@@ -271,7 +272,7 @@ function ListPengaduan({ status }: { status: StatusKey }) {
                       Tanggal Aduan
                     </Text>
                   </Group>
-                  <Text size="md">{v.createdAt.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}</Text>
+                  <Text size="md">{toDate(v.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}</Text>
                 </Flex>
                 <Flex direction={"column"} justify="flex-start">
                   <Group gap="xs">
