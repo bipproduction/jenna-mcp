@@ -171,7 +171,7 @@ function ListPelayananSurat({ status }: { status: StatusKey }) {
   return (
     <Stack gap="xl">
       <Grid>
-        <Grid.Col span={10}>
+        <Grid.Col span={9}>
           <Input
             value={value}
             placeholder="Cari pengajuan..."
@@ -187,9 +187,9 @@ function ListPelayananSurat({ status }: { status: StatusKey }) {
             }
           />
         </Grid.Col>
-        <Grid.Col span={2}>
-          <Group justify="space-between" grow>
-            <Text size="sm">{`${pageSize * (page - 1) + 1} – ${Math.min(total, pageSize * page)} of ${total}`}</Text>
+        <Grid.Col span={3}>
+          <Group justify="flex-end">
+            <Text size="sm" c="gray.5">{`${pageSize * (page - 1) + 1} – ${Math.min(total, pageSize * page)} of ${total}`}</Text>
             <Pagination total={totalPage} value={page} onChange={setPage} withPages={false} />
           </Group>
         </Grid.Col>
