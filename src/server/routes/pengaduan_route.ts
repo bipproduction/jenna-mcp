@@ -293,15 +293,18 @@ const PengaduanRoute = new Elysia({
       const { noPengaduan, judul, detail, lokasi, namaGambar } = body
       let dataUpdate = {}
 
-      const cek = await prisma.pengaduan.count({
+      const cek = await prisma.pengaduan.findFirst({
          where: {
             noPengaduan,
+         },
+         select: {
+            id: true
          }
       })
 
 
       if (!cek) {
-         return { success: false, message: 'gagal update status pengaduan' }
+         return { success: false, message: 'gagal update status pengaduan, nomer ' + noPengaduan + ' tidak ditemukan' }
       }
 
       if (judul) {
@@ -325,6 +328,15 @@ const PengaduanRoute = new Elysia({
             noPengaduan
          },
          data: dataUpdate
+      })
+
+      const keys = Object.keys(dataUpdate).join(", ");
+
+      await prisma.historyPengaduan.create({
+         data: {
+            idPengaduan: cek.id,
+            deskripsi: `Pengaduan diupdate oleh warga (data yg diupdate: ${keys})`,
+         }
       })
 
       return { success: true, message: 'pengaduan dengan nomer ' + noPengaduan + ' sudah diupdate' }
