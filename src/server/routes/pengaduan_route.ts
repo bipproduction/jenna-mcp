@@ -111,7 +111,7 @@ const PengaduanRoute = new Elysia({
       const { judulPengaduan, detailPengaduan, lokasi, namaGambar, kategoriId } = body
       const namaWarga = headers['x-user'] || ""
       const noTelepon = headers['x-phone'] || ""
-      console.log(namaWarga, noTelepon)
+      console.log(headers)
       let imageFix = namaGambar
       const noPengaduan = await generateNoPengaduan()
       let idCategoryFix = kategoriId
