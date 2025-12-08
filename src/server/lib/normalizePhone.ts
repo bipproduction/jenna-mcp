@@ -1,6 +1,6 @@
 export function isValidPhone(number: string): boolean {
    const clean = number.replace(/[\s.-]/g, ""); // hapus spasi, titik, strip
-   const regex = /^(?:\+628|08)(\d{7,12})$/;
+   const regex = /^(?:\+62|62|0)8\d{7,12}$/;
    return regex.test(clean);
 }
 
