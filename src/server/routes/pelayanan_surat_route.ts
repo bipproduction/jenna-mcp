@@ -363,17 +363,22 @@ const PelayananRoute = new Elysia({
       let dataInsertDataText = []
 
       for (const item of syaratDokumen) {
+         console.log('syarat dokumen', item)
          const jenisFix = (category?.syaratDokumen as Array<{ name: string; desc: string }>)
-            ?.find((v) => v.name === item.jenis || v.desc === item.jenis); dataInsertSyaratDokumen.push({
-               idPengajuanLayanan: pengaduan.id,
-               idCategory: idCategoryFix,
-               jenis: jenisFix?.name || "",
-               value: item.value,
-            })
+            ?.find((v) => v.name === item.jenis || v.desc === item.jenis);
+         console.log('jenis fix', jenisFix)
+         dataInsertSyaratDokumen.push({
+            idPengajuanLayanan: pengaduan.id,
+            idCategory: idCategoryFix,
+            jenis: jenisFix?.name || "",
+            value: item.value,
+         })
       }
 
       for (const item of dataText) {
+         console.log('dataitem', item)
          const jenisFix = category?.dataText.find((v) => v == _.lowerCase(item.jenis))
+         console.log('data text fix', jenisFix)
          dataInsertDataText.push({
             idPengajuanLayanan: pengaduan.id,
             idCategory: idCategoryFix,
@@ -382,8 +387,8 @@ const PelayananRoute = new Elysia({
          })
       }
 
-      console.log(dataInsertSyaratDokumen)
-      console.log(dataInsertDataText)
+      console.log('datainsertsyaratdokumen', dataInsertSyaratDokumen)
+      console.log('datainsertdatatext', dataInsertDataText)
 
       await prisma.syaratDokumenPelayanan.createMany({
          data: dataInsertSyaratDokumen,
