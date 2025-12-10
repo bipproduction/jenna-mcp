@@ -130,11 +130,15 @@ const PengaduanRoute = new Elysia({
                }
             })
 
+
+
             if (!cariCategory) {
                idCategoryFix = "lainnya"
             } else {
                idCategoryFix = cariCategory.id
             }
+
+            console.log(cariCategory, kategoriId)
 
          }
       } else {
