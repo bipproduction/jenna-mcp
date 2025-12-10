@@ -364,7 +364,7 @@ const PelayananRoute = new Elysia({
       for (const item of syaratDokumen) {
          console.log('syarat dokumen', item)
          const jenisFix = (category?.syaratDokumen as Array<{ name: string; desc: string }>)
-            ?.find((v) => v.name === item.jenis || v.desc === item.jenis);
+            ?.find((v) => v.name == item.jenis || v.desc == item.jenis)?.name;
          console.log('jenis fix', jenisFix)
          dataInsertSyaratDokumen.push({
             idPengajuanLayanan: pengaduan.id,
