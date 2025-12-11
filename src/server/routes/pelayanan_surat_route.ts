@@ -152,7 +152,7 @@ const PelayananRoute = new Elysia({
    })
    .get("/detail", async ({ query }) => {
       const { nomerPengajuan } = query
-
+      console.log(nomerPengajuan, query)
       const data = await prisma.pelayananAjuan.findFirst({
          where: {
             OR: [
@@ -302,6 +302,8 @@ const PelayananRoute = new Elysia({
          syaratDokumen: dataSyaratFix,
          dataText: dataTextFix,
       }
+
+      console.log(datafix)
       return datafix
    }, {
       query: t.Object({

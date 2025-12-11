@@ -1,6 +1,6 @@
 import Elysia, { t } from "elysia"
 import type { StatusPengaduan } from "generated/prisma"
-import _, { head } from "lodash"
+import _ from "lodash"
 import { v4 as uuidv4 } from "uuid"
 import { getLastUpdated } from "../lib/get-last-updated"
 import { mimeToExtension } from "../lib/mimetypeToExtension"
@@ -373,6 +373,7 @@ const PengaduanRoute = new Elysia({
    })
    .get("/detail", async ({ query }) => {
       const { nomerPengaduan } = query
+      console.log(nomerPengaduan, query)
 
       const data = await prisma.pengaduan.findFirst({
          where: {
@@ -469,8 +470,10 @@ const PengaduanRoute = new Elysia({
          history: dataHistoryFix,
          warga: warga,
       }
+      console.log(datafix)
 
       return datafix
+
    }, {
       detail: {
          summary: "Detail Pengaduan Warga by Nomer Pengaduan",
