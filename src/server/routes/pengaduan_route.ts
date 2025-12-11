@@ -372,15 +372,15 @@ const PengaduanRoute = new Elysia({
       }
    })
    .get("/detail", async ({ query }) => {
-      const { id } = query
+      const { nomerPengaduan } = query
 
       const data = await prisma.pengaduan.findFirst({
          where: {
             OR: [
                {
-                  noPengaduan: id
+                  noPengaduan: nomerPengaduan
                }, {
-                  id: id
+                  id: nomerPengaduan
                }
             ]
          },
@@ -473,8 +473,8 @@ const PengaduanRoute = new Elysia({
       return datafix
    }, {
       detail: {
-         summary: "Detail Pengaduan Warga",
-         description: `tool untuk mendapatkan detail pengaduan warga / history pengaduan / mengecek status pengaduan berdasarkan id atau nomer Pengaduan`,
+         summary: "Detail Pengaduan Warga by Nomer Pengaduan",
+         description: `tool untuk mendapatkan detail pengaduan warga / history pengaduan / mengecek status pengaduan berdasarkan nomer Pengaduan`,
          tags: ["mcp"]
       }
    })
