@@ -1,6 +1,6 @@
 import Elysia, { t } from "elysia"
 import type { StatusPengaduan } from "generated/prisma"
-import _, { head } from "lodash"
+import _ from "lodash"
 import { v4 as uuidv4 } from "uuid"
 import { getLastUpdated } from "../lib/get-last-updated"
 import { mimeToExtension } from "../lib/mimetypeToExtension"
@@ -372,15 +372,16 @@ const PengaduanRoute = new Elysia({
       }
    })
    .get("/detail", async ({ query }) => {
-      const { id } = query
+      const { nomerPengaduan } = query
+      console.log(nomerPengaduan, query)
 
       const data = await prisma.pengaduan.findFirst({
          where: {
             OR: [
                {
-                  noPengaduan: id
+                  noPengaduan: nomerPengaduan
                }, {
-                  id: id
+                  id: nomerPengaduan
                }
             ]
          },
@@ -469,12 +470,14 @@ const PengaduanRoute = new Elysia({
          history: dataHistoryFix,
          warga: warga,
       }
+      console.log(datafix)
 
       return datafix
+
    }, {
       detail: {
-         summary: "Detail Pengaduan Warga",
-         description: `tool untuk mendapatkan detail pengaduan warga / history pengaduan / mengecek status pengaduan berdasarkan id atau nomer Pengaduan`,
+         summary: "Detail Pengaduan Warga by Nomer Pengaduan",
+         description: `tool untuk mendapatkan detail pengaduan warga / history pengaduan / mengecek status pengaduan berdasarkan nomer Pengaduan`,
          tags: ["mcp"]
       }
    })

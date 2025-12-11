@@ -151,16 +151,16 @@ const PelayananRoute = new Elysia({
       }
    })
    .get("/detail", async ({ query }) => {
-      const { id } = query
-
+      const { nomerPengajuan } = query
+      console.log(nomerPengajuan, query)
       const data = await prisma.pelayananAjuan.findFirst({
          where: {
             OR: [
                {
-                  noPengajuan: id
+                  noPengajuan: nomerPengajuan
                },
                {
-                  id: id
+                  id: nomerPengajuan
                }
             ]
          },
@@ -302,14 +302,16 @@ const PelayananRoute = new Elysia({
          syaratDokumen: dataSyaratFix,
          dataText: dataTextFix,
       }
+
+      console.log(datafix)
       return datafix
    }, {
       query: t.Object({
-         id: t.String({ minLength: 1, error: "id harus diisi" }),
+         nomerPengajuan: t.String({ minLength: 1, error: "nomer pengajuan harus diisi" }),
       }),
       detail: {
-         summary: "Detail Ajuan Pelayanan Surat",
-         description: `tool untuk mendapatkan detail ajuan pelayanan surat`,
+         summary: "Detail Ajuan Pelayanan Surat by Nomer Pengajuan",
+         description: `tool untuk mendapatkan detail ajuan pelayanan surat berdasarkan nomer pengajuan`,
          tags: ["mcp"]
       }
    })

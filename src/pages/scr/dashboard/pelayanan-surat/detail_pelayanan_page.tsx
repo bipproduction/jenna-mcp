@@ -45,7 +45,7 @@ export default function DetailPengajuanPage() {
   const { data, mutate, isLoading } = useSwr("/", () =>
     apiFetch.api.pelayanan.detail.get({
       query: {
-        id: id!,
+        nomerPengajuan: id!,
       },
     }),
   );
