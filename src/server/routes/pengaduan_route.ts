@@ -599,7 +599,6 @@ const PengaduanRoute = new Elysia({
       detail: {
          summary: "Upload File (FormData)",
          description: "Tool untuk upload file ke folder tujuan dengan memakai FormData",
-         // tags: ["mcp"],
          consumes: ["multipart/form-data"]
       },
    })
@@ -643,7 +642,6 @@ const PengaduanRoute = new Elysia({
       detail: {
          summary: "Upload File (FormData)",
          description: "Tool untuk upload file ke folder tujuan dengan memakai FormData",
-         // tags: ["mcp"],
          consumes: ["multipart/form-data"]
       },
    })
@@ -685,7 +683,6 @@ const PengaduanRoute = new Elysia({
       detail: {
          summary: "Upload File (Base64)",
          description: "Tool untuk upload file ke Seafile dalam format Base64",
-         // tags: ["mcp"],
          consumes: ["multipart/form-data"]
       },
    })
