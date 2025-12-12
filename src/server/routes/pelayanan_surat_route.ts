@@ -792,20 +792,31 @@ const PelayananRoute = new Elysia({
                }
             })
 
-            const upd = await prisma.syaratDokumenPelayanan.upsert({
-               where: {
-                  id: hasil?.id
-               },
-               update: {
-                  value: item.value,
-               },
-               create: {
-                  value: item.value,
-                  jenis: item.jenis,
-                  idPengajuanLayanan: pengajuan.id,
-                  idCategory: pengajuan.idCategory,
-               }
-            })
+            if (hasil && hasil.id) {
+               const upd = await prisma.syaratDokumenPelayanan.upsert({
+                  where: {
+                     id: hasil.id
+                  },
+                  update: {
+                     value: item.value,
+                  },
+                  create: {
+                     value: item.value,
+                     jenis: item.jenis,
+                     idPengajuanLayanan: pengajuan.id,
+                     idCategory: pengajuan.idCategory,
+                  }
+               })
+            } else {
+               const newData = await prisma.syaratDokumenPelayanan.create({
+                  data: {
+                     value: item.value,
+                     jenis: item.jenis,
+                     idPengajuanLayanan: pengajuan.id,
+                     idCategory: pengajuan.idCategory,
+                  }
+               })
+            }
 
          }
       }
