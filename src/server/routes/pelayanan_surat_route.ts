@@ -584,16 +584,16 @@ const PelayananRoute = new Elysia({
       }[];
 
       const dataSyaratFix = dataSyarat.map((item) => {
-         const desc = syaratDokumen.find((v) => v.name == item.jenis)?.desc
+         // const desc = syaratDokumen.find((v) => v.name == item.jenis)?.desc
          return {
             id: item.id,
-            jenis: desc,
+            jenis: item.jenis,
             value: item.value,
          }
       })
 
       const dataTextFix = dataText.map((item) => {
-         const desc = data?.CategoryPelayanan?.dataText.find((v) => v == item.jenis)
+         // const desc = data?.CategoryPelayanan?.dataText.find((v) => v == item.jenis)
          return {
             id: item.id,
             jenis: item.jenis,
