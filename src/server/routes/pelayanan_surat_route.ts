@@ -655,7 +655,7 @@ const PelayananRoute = new Elysia({
          dataText: dataTextFix,
       }
 
-      console.log('detail data syarat==', syaratDokumen)
+      console.log('detail data syarat==', dataSyaratFix)
 
       return datafix
 
