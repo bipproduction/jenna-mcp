@@ -800,7 +800,7 @@ const PelayananRoute = new Elysia({
       if (syaratDokumen && syaratDokumen.length > 0) {
          console.log("syaratDokumen")
          for (const item of syaratDokumen) {
-            const pilih = syarat?.find((cat) => cat.desc == item.jenis || cat.name == item.jenis)?.name;
+            const pilih = syarat?.find((cat) => cat.desc.toLowerCase() == item.jenis.toLowerCase() || cat.name.toLowerCase() == item.jenis.toLowerCase())?.name;
             console.log(syarat, pilih)
             dataUpdate.push(pilih)
 
