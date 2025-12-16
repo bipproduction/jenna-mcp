@@ -28,16 +28,19 @@ export default function Login() {
         window.location.href = clientRoutes["/scr/dashboard/warga/list-warga"];
         break;
       case "credential":
-        window.location.href = clientRoutes["/scr/dashboard/credential/credential"];
+        window.location.href =
+          clientRoutes["/scr/dashboard/credential/credential"];
         break;
       case "setting":
-        window.location.href = clientRoutes["/scr/dashboard/setting/detail-setting"];
+        window.location.href =
+          clientRoutes["/scr/dashboard/setting/detail-setting"];
         break;
       case "api_key":
         window.location.href = clientRoutes["/scr/dashboard/apikey/apikey"];
         break;
       case "pelayanan":
-        window.location.href = clientRoutes["/scr/dashboard/pelayanan-surat/list-pelayanan"];
+        window.location.href =
+          clientRoutes["/scr/dashboard/pelayanan-surat/list-pelayanan"];
         break;
       default:
         window.location.href = clientRoutes["/scr/dashboard"];

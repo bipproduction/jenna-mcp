@@ -102,6 +102,24 @@ const PelayananRoute = new Elysia({
          description: `tool untuk delete kategori pelayanan surat`
       }
    })
+   .get("/category/detail", async ({ query }) => {
+      const { id } = query
+      const data = await prisma.categoryPelayanan.findUnique({
+         where:{
+            id
+         }
+      })
+
+      return data
+   }, {
+      query: t.Object({
+         id: t.String({ minLength: 1, error: "id harus diisi" }),
+      }),
+      detail: {
+         summary: "Detail Kategori Pelayanan Surat by ID",
+         description: `tool untuk mendapatkan detail kategori pelayanan surat berdasarkan id`,
+      }
+   })
 
 
    // --- PELAYANAN SURAT ---
