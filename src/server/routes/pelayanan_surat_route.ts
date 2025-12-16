@@ -6,7 +6,7 @@ import { generateNoPengajuanSurat } from "../lib/no-pengajuan-surat"
 import { isValidPhone, normalizePhoneNumber } from "../lib/normalizePhone"
 import { prisma } from "../lib/prisma"
 
-const JENIS_DOKUMEN = ["kk", "ktp", "surat kelian"] as const
+const JENIS_DOKUMEN = ["ktp/kk", "pengantar kelian", "foto lokasi"] as const
 
 
 const PelayananRoute = new Elysia({
@@ -767,6 +767,7 @@ const PelayananRoute = new Elysia({
                   jenis: item.jenis,
                }
             })
+
 
             const upd = await prisma.dataTextPelayanan.upsert({
                where: {
