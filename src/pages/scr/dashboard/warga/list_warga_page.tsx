@@ -39,7 +39,6 @@ export default function ListWargaPage() {
   const pageSize = data?.data?.pageSize || 10;
   const pageNow = data?.data?.page || 1;
 
-
   useShallowEffect(() => {
     setPages(1);
     mutate();
@@ -48,7 +47,6 @@ export default function ListWargaPage() {
   useShallowEffect(() => {
     mutate();
   }, [pages]);
-
 
   return (
     <Container size="xl" py="xl" w={"100%"}>
@@ -82,7 +80,12 @@ export default function ListWargaPage() {
             />
             <Group>
               <Text size="sm">{`${pageSize * (pages - 1) + 1} – ${Math.min(total, pageSize * pages)} of ${total}`}</Text>
-              <Pagination total={totalPage} value={pages} onChange={setPages} withPages={false} />
+              <Pagination
+                total={totalPage}
+                value={pages}
+                onChange={setPages}
+                withPages={false}
+              />
             </Group>
           </Flex>
           <Divider my={0} />
@@ -95,32 +98,33 @@ export default function ListWargaPage() {
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>
-              {
-                Array.isArray(list) && list?.length === 0 ? (
-                  <Table.Tr>
-                    <Table.Td colSpan={3} align="center">Tidak ada data</Table.Td>
+              {Array.isArray(list) && list?.length === 0 ? (
+                <Table.Tr>
+                  <Table.Td colSpan={3} align="center">
+                    Tidak ada data
+                  </Table.Td>
+                </Table.Tr>
+              ) : (
+                Array.isArray(list) &&
+                list?.map((item, i) => (
+                  <Table.Tr key={i}>
+                    <Table.Td>{item.name}</Table.Td>
+                    <Table.Td w={250}>{item.phone}</Table.Td>
+                    <Table.Td w={150}>
+                      <Button
+                        variant="outline"
+                        onClick={() => {
+                          navigate(
+                            `/scr/dashboard/warga/detail-warga?id=${item.id}`,
+                          );
+                        }}
+                      >
+                        Detail
+                      </Button>
+                    </Table.Td>
                   </Table.Tr>
-                ) : (
-                  Array.isArray(list) && list?.map((item, i) => (
-                    <Table.Tr key={i}>
-                      <Table.Td>{item.name}</Table.Td>
-                      <Table.Td w={250}>{item.phone}</Table.Td>
-                      <Table.Td w={150}>
-                        <Button
-                          variant="outline"
-                          onClick={() => {
-                            navigate(
-                              `/scr/dashboard/warga/detail-warga?id=${item.id}`,
-                            );
-                          }}
-                        >
-                          Detail
-                        </Button>
-                      </Table.Td>
-                    </Table.Tr>
-                  ))
-                )
-              }
+                ))
+              )}
             </Table.Tbody>
           </Table>
         </Stack>

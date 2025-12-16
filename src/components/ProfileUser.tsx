@@ -13,7 +13,11 @@ import type { JsonValue } from "generated/prisma/runtime/library";
 import { useEffect, useState } from "react";
 import notification from "./notificationGlobal";
 
-export default function ProfileUser({ permissions }: { permissions: JsonValue[] }) {
+export default function ProfileUser({
+  permissions,
+}: {
+  permissions: JsonValue[];
+}) {
   const [opened, setOpened] = useState(false);
   const [openedPassword, setOpenedPassword] = useState(false);
   const [pwdBaru, setPwdBaru] = useState("");
@@ -127,21 +131,17 @@ export default function ProfileUser({ permissions }: { permissions: JsonValue[] 
             Profile Pengguna
           </Title>
           <Group gap="md">
-            {
-              permissions.includes("setting.profile.edit") && (
-                <Button variant="light" onClick={() => setOpened(true)}>
-                  Edit
-                </Button>
-              )
-            }
+            {permissions.includes("setting.profile.edit") && (
+              <Button variant="light" onClick={() => setOpened(true)}>
+                Edit
+              </Button>
+            )}
 
-            {
-              permissions.includes("setting.profile.password") && (
-                <Button variant="light" onClick={() => setOpenedPassword(true)}>
-                  Ubah Password
-                </Button>
-              )
-            }
+            {permissions.includes("setting.profile.password") && (
+              <Button variant="light" onClick={() => setOpenedPassword(true)}>
+                Ubah Password
+              </Button>
+            )}
           </Group>
         </Flex>
         <Divider my={0} />
