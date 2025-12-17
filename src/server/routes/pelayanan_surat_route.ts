@@ -105,12 +105,36 @@ const PelayananRoute = new Elysia({
    .get("/category/detail", async ({ query }) => {
       const { id } = query
       const data = await prisma.categoryPelayanan.findUnique({
-         where:{
+         where: {
             id
          }
       })
 
-      return data
+      if (!data) {
+         return;
+      }
+
+      const dataText: string[] = Array.isArray(data.dataText)
+         ? data.dataText.filter((v): v is string => typeof v === "string")
+         : [];
+
+      const syaratDokumen: { name: string }[] = Array.isArray(data.syaratDokumen)
+         ? data.syaratDokumen.filter(
+            (v): v is { name: string } =>
+               typeof v === "object" &&
+               v !== null &&
+               "name" in v &&
+               typeof (v as any).name === "string"
+         )
+         : [];
+
+
+      return {
+         id: data.id,
+         name: data.name,
+         dataText,
+         syaratDokumen,
+      };
    }, {
       query: t.Object({
          id: t.String({ minLength: 1, error: "id harus diisi" }),
