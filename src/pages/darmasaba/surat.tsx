@@ -15,13 +15,14 @@ import {
   Flex,
   Grid,
   Group,
+  Modal,
   Select,
   Stack,
   Text,
   TextInput,
   Tooltip,
 } from "@mantine/core";
-import { useShallowEffect } from "@mantine/hooks";
+import { useDisclosure, useShallowEffect } from "@mantine/hooks";
 import {
   IconBuildingCommunity,
   IconInfoCircle,
@@ -46,6 +47,7 @@ type FormSurat = {
 };
 
 export default function FormSurat() {
+  const [opened, { open, close }] = useDisclosure(false);
   const [noPengajuan, setNoPengajuan] = useState("");
   const [submitLoading, setSubmitLoading] = useState(false);
   const navigate = useNavigate();
@@ -141,7 +143,7 @@ export default function FormSurat() {
     }
   }, [jenisSuratFix.id]);
 
-  async function onSubmit() {
+  function onChecking() {
     const isFormKosong = Object.values(formSurat).some((value) => {
       if (Array.isArray(value)) {
         return (
@@ -166,8 +168,12 @@ export default function FormSurat() {
         message: "Silahkan lengkapi form surat",
         type: "error",
       });
+    } else {
+      open();
     }
+  }
 
+  async function onSubmit() {
     try {
       setSubmitLoading(true);
       // 🔥 CLONE state SEKALI
@@ -197,11 +203,7 @@ export default function FormSurat() {
       const res = await apiFetch.api.pelayanan.create.post(finalFormSurat);
 
       if (res.status === 200) {
-        notification({
-          title: "Berhasil",
-          message: res.data?.message || "Pengajuan surat berhasil dibuat",
-          type: "success",
-        });
+        setNoPengajuan(res.data?.noPengajuan || "");
       } else {
         notification({
           title: "Gagal",
@@ -252,161 +254,192 @@ export default function FormSurat() {
   }
 
   return (
-    <Container size="md" w={"100%"}>
+    <Container size="md" w={"100%"} pb={"lg"}>
+      <Modal
+        opened={opened}
+        onClose={close}
+        title={"Konfirmasi"}
+        overlayProps={{ backgroundOpacity: 0.55, blur: 3 }}
+      >
+        <Stack gap="sm">
+          <Text>
+            Apakah anda yakin ingin mengirim pengajuan surat ini?
+          </Text>
+          <Group justify="center" grow>
+            <Button variant="light" onClick={close}>
+              Tidak
+            </Button>
+            <Button
+              variant="filled"
+              color="green"
+              onClick={() => {
+                onSubmit();
+                close();
+              }}
+            >
+              Ya
+            </Button>
+          </Group>
+        </Stack>
+      </Modal>
       <FullScreenLoading visible={submitLoading} />
-      {noPengajuan != "" && (
+      {noPengajuan != "" ? (
         <SuccessPengajuan
           noPengajuan={noPengajuan}
           onClose={() => {
             onResetAll();
             navigate("/darmasaba/surat");
           }}
+          category="create"
         />
-      )}
-      <Box>
-        <Stack gap="lg">
-          <Group justify="space-between" align="center">
-            <Group align="center">
-              <IconBuildingCommunity size={28} />
-              <div>
-                <Text fw={800} size="xl">
-                  Layanan Pengajuan Surat Administrasi
-                </Text>
-                <Text size="sm" c="dimmed">
-                  Formulir resmi untuk mengajukan berbagai jenis surat
-                  administrasi desa/kelurahan secara online.
-                </Text>
-              </div>
-            </Group>
-            <Group>
-              <Badge radius="sm">Form Length: 3 Sections</Badge>
-            </Group>
-          </Group>
+      )
+        :
+        <Box>
           <Stack gap="lg">
-            {/* Header Section */}
-            <FormSection
-              title="Pemohon"
-              icon={<IconUser size={16} />}
-              description="Informasi identitas pemohon"
-            >
-              <Grid>
-                <Grid.Col span={6}>
-                  <TextInput
-                    label={<FieldLabel label="Nama" hint="Nama pemohon" />}
-                    placeholder="Budi Setiawan"
-                    value={formSurat.nama}
-                    onChange={(e) =>
-                      validationForm({ key: "nama", value: e.target.value })
-                    }
-                  />
-                </Grid.Col>
+            <Group justify="space-between" align="center">
+              <Group align="center">
+                <IconBuildingCommunity size={28} />
+                <div>
+                  <Text fw={800} size="xl">
+                    Layanan Pengajuan Surat Administrasi
+                  </Text>
+                  <Text size="sm" c="dimmed">
+                    Formulir resmi untuk mengajukan berbagai jenis surat
+                    administrasi desa/kelurahan secara online.
+                  </Text>
+                </div>
+              </Group>
+              <Group>
+                <Badge radius="sm">Form Length: 3 Sections</Badge>
+              </Group>
+            </Group>
+            <Stack gap="lg">
+              {/* Header Section */}
+              <FormSection
+                title="Pemohon"
+                icon={<IconUser size={16} />}
+                description="Informasi identitas pemohon"
+              >
+                <Grid>
+                  <Grid.Col span={6}>
+                    <TextInput
+                      label={<FieldLabel label="Nama" hint="Nama pemohon" />}
+                      placeholder="Budi Setiawan"
+                      value={formSurat.nama}
+                      onChange={(e) =>
+                        validationForm({ key: "nama", value: e.target.value })
+                      }
+                    />
+                  </Grid.Col>
 
-                <Grid.Col span={6}>
-                  <TextInput
-                    label={
-                      <FieldLabel
-                        label="Nomor Telephone"
-                        hint="Nomor telephone yang dapat dihubungi / terhubung dengan whatsapp"
-                      />
-                    }
-                    placeholder="08123456789"
-                    value={formSurat.phone}
-                    onChange={(e) =>
-                      validationForm({ key: "phone", value: e.target.value })
-                    }
-                  />
-                </Grid.Col>
-
-                <Grid.Col span={12}>
-                  <Select
-                    label={
-                      <FieldLabel
-                        label="Jenis Surat"
-                        hint="Jenis surat yang ingin diajukan"
-                      />
-                    }
-                    placeholder="Pilih jenis surat"
-                    data={listCategory.map((item: any) => ({
-                      value: item.name,
-                      label: item.name,
-                    }))}
-                    value={jenisSuratFix.name}
-                    onChange={(value) => {
-                      const slug = toSlug(String(value));
-                      navigate("/darmasaba/surat?jenis=" + slug);
-                    }}
-                  />
-                </Grid.Col>
-              </Grid>
-            </FormSection>
-
-            {jenisSuratFix.id != "" && dataSurat && dataSurat.dataPelengkap && (
-              <>
-                <FormSection
-                  title="Data Pelengkap"
-                  description="Data pelengkap yang diperlukan"
-                >
-                  <Grid>
-                    {dataSurat.dataPelengkap.map((item: any, index: number) => (
-                      <Grid.Col span={6} key={index}>
-                        <TextInput
-                          label={
-                            <FieldLabel label={item.name} hint={item.desc} />
-                          }
-                          placeholder={item.name}
-                          onChange={(e) =>
-                            validationForm({
-                              key: "dataPelengkap",
-                              value: { key: item.key, value: e.target.value },
-                            })
-                          }
-                          value={
-                            formSurat.dataPelengkap.find(
-                              (n: any) => n.key == item.key,
-                            )?.value
-                          }
+                  <Grid.Col span={6}>
+                    <TextInput
+                      label={
+                        <FieldLabel
+                          label="Nomor Telephone"
+                          hint="Nomor telephone yang dapat dihubungi / terhubung dengan whatsapp"
                         />
-                      </Grid.Col>
-                    ))}
-                  </Grid>
-                </FormSection>
+                      }
+                      placeholder="08123456789"
+                      value={formSurat.phone}
+                      onChange={(e) =>
+                        validationForm({ key: "phone", value: e.target.value })
+                      }
+                    />
+                  </Grid.Col>
 
-                <FormSection
-                  title="Syarat Dokumen"
-                  description="Syarat dokumen yang diperlukan"
-                >
-                  <Grid>
-                    {dataSurat.syaratDokumen.map((item: any, index: number) => (
-                      <Grid.Col span={6} key={index}>
-                        <FileInputWrapper
-                          label={item.desc}
-                          placeholder={"Upload file "}
-                          accept="image/*,application/pdf"
-                          onChange={(file) =>
-                            validationForm({
-                              key: "syaratDokumen",
-                              value: { key: item.key, value: file },
-                            })
-                          }
-                          name={item.name}
+                  <Grid.Col span={12}>
+                    <Select
+                      label={
+                        <FieldLabel
+                          label="Jenis Surat"
+                          hint="Jenis surat yang ingin diajukan"
                         />
-                      </Grid.Col>
-                    ))}
-                  </Grid>
-                </FormSection>
+                      }
+                      placeholder="Pilih jenis surat"
+                      data={listCategory.map((item: any) => ({
+                        value: item.name,
+                        label: item.name,
+                      }))}
+                      value={jenisSuratFix.name}
+                      onChange={(value) => {
+                        const slug = toSlug(String(value));
+                        navigate("/darmasaba/surat?jenis=" + slug);
+                      }}
+                    />
+                  </Grid.Col>
+                </Grid>
+              </FormSection>
 
-                {/* Actions */}
-                <Group justify="right" mt="md">
-                  <Button variant="default" onClick={() => {}}>
+              {jenisSuratFix.id != "" && dataSurat && dataSurat.dataPelengkap && (
+                <>
+                  <FormSection
+                    title="Data Pelengkap"
+                    description="Data pelengkap yang diperlukan"
+                  >
+                    <Grid>
+                      {dataSurat.dataPelengkap.map((item: any, index: number) => (
+                        <Grid.Col span={6} key={index}>
+                          <TextInput
+                            label={
+                              <FieldLabel label={item.name} hint={item.desc} />
+                            }
+                            placeholder={item.name}
+                            onChange={(e) =>
+                              validationForm({
+                                key: "dataPelengkap",
+                                value: { key: item.key, value: e.target.value },
+                              })
+                            }
+                            value={
+                              formSurat.dataPelengkap.find(
+                                (n: any) => n.key == item.key,
+                              )?.value
+                            }
+                          />
+                        </Grid.Col>
+                      ))}
+                    </Grid>
+                  </FormSection>
+
+                  <FormSection
+                    title="Syarat Dokumen"
+                    description="Syarat dokumen yang diperlukan"
+                  >
+                    <Grid>
+                      {dataSurat.syaratDokumen.map((item: any, index: number) => (
+                        <Grid.Col span={6} key={index}>
+                          <FileInputWrapper
+                            label={item.desc}
+                            placeholder={"Upload file "}
+                            accept="image/*,application/pdf"
+                            onChange={(file) =>
+                              validationForm({
+                                key: "syaratDokumen",
+                                value: { key: item.key, value: file },
+                              })
+                            }
+                            name={item.name}
+                          />
+                        </Grid.Col>
+                      ))}
+                    </Grid>
+                  </FormSection>
+
+                  {/* Actions */}
+                  <Group justify="right" mt="md">
+                    {/* <Button variant="default" onClick={() => { }}>
                     Reset
-                  </Button>
-                  <Button onClick={onSubmit}>Kirim</Button>
-                </Group>
-              </>
-            )}
+                  </Button> */}
+                    <Button onClick={onChecking}>Kirim</Button>
+                  </Group>
+                </>
+              )}
+            </Stack>
           </Stack>
-        </Stack>
-      </Box>
+        </Box>
+      }
+
     </Container>
   );
 }
