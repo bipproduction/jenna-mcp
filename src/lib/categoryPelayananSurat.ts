@@ -28,7 +28,8 @@ export const categoryPelayananSurat = [
       { key: "jenis_kelamin", name: "Jenis Kelamin", desc: "Jenis kelamin pemohon" },
       { key: "alamat", name: "Alamat", desc: "Alamat lengkap tempat tinggal" },
       { key: "pekerjaan", name: "Pekerjaan", desc: "Pekerjaan pemohon" },
-      { key: "dokumen", name: "Nama Dokumen", desc: "Jenis dokumen yang mengalami perbedaan biodata" },
+      { key: "dokumen", name: "Nama Dokumen", desc: "Jenis dokumen yang mengalami perbedaan biodata (cth : ijazah, sertifikat, dll)" },
+      { key: "data_dokumen", name: "Data Dokumen", desc: "Data dokumen yg berbeda (cth : nama, tempat lahir, tanggal lahir, jenis kelamin, alamat, pekerjaan)" },
       { key: "dokumen_a", name: "Data pada Dokumen A", desc: "Data biodata yang tertulis pada dokumen pertama" },
       { key: "dokumen_b", name: "Data pada Dokumen B", desc: "Data biodata yang tertulis pada dokumen kedua" }
     ]
@@ -112,8 +113,6 @@ export const categoryPelayananSurat = [
     ],
     dataText: [],
     dataPelengkap: [
-      { key: "nama_ayah", name: "Nama Ayah", desc: "Nama lengkap ayah" },
-      { key: "nama_ibu", name: "Nama Ibu", desc: "Nama lengkap ibu" },
       { key: "nama_anak", name: "Nama Anak", desc: "Nama bayi/anak" },
       { key: "tanggal_lahir_anak", name: "Tanggal Lahir Anak", desc: "Tanggal lahir anak" },
       { key: "pukul_lahir", name: "Pukul Lahir", desc: "Waktu kelahiran anak" },
@@ -121,7 +120,17 @@ export const categoryPelayananSurat = [
       { key: "jenis_kelamin", name: "Jenis Kelamin Anak", desc: "Jenis kelamin anak" },
       { key: "anak_ke", name: "Anak Ke-", desc: "Urutan kelahiran anak" },
       { key: "nik_ibu", name: "NIK Ibu", desc: "NIK ibu kandung" },
+      { key: "nama_ibu", name: "Nama Ibu", desc: "Nama lengkap ibu" },
+      { key: "tempat_lahir_ibu", name: "Tempat Lahir Ibu", desc: "Tempat lahir ibu kandung" },
+      { key: "tanggal_lahir_ibu", name: "Tanggal Lahir Ibu", desc: "Tanggal lahir ibu kandung" },
+      { key: "pekerjaan_ibu", name: "Pekerjaan Ibu", desc: "Pekerjaan ibu kandung" },
+      { key: "alamat_ibu", name: "Alamat Ibu", desc: "Alamat ibu kandung" },
+      { key: "nama_ayah", name: "Nama Ayah", desc: "Nama lengkap ayah" },
       { key: "nik_ayah", name: "NIK Ayah", desc: "NIK ayah kandung" },
+      { key: "tempat_lahir_ayah", name: "Tempat Lahir Ayah", desc: "Tempat lahir ayah kandung" },
+      { key: "tanggal_lahir_ayah", name: "Tanggal Lahir Ayah", desc: "Tanggal lahir ayah kandung" },
+      { key: "pekerjaan_ayah", name: "Pekerjaan Ayah", desc: "Pekerjaan ayah kandung" },
+      { key: "alamat_ayah", name: "Alamat Ayah", desc: "Alamat ayah kandung" },
       { key: "nama_pelapor", name: "Nama Pelapor", desc: "Nama pihak yang melaporkan" },
       { key: "hubungan_pelapor", name: "Hubungan Pelapor", desc: "Hubungan pelapor dengan anak" },
       { key: "alamat_pelapor", name: "Alamat Pelapor", desc: "Alamat pelapor" }
