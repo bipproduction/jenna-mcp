@@ -247,16 +247,6 @@
               "default": true
             },
             {
-              "key": "setting.kategori_pelayanan.tambah",
-              "label": "Tambah",
-              "default": true
-            },
-            {
-              "key": "setting.kategori_pelayanan.edit",
-              "label": "Edit",
-              "default": true
-            },
-            {
               "key": "setting.kategori_pelayanan.delete",
               "label": "Delete",
               "default": true

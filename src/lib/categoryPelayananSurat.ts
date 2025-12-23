@@ -23,11 +23,13 @@ export const categoryPelayananSurat = [
     dataPelengkap: [
       { key: "nik", name: "NIK", desc: "Nomor Induk Kependudukan" },
       { key: "nama", name: "Nama Lengkap", desc: "Nama sesuai KTP" },
-      { key: "ttl", name: "Tempat & Tanggal Lahir", desc: "Tempat dan tanggal lahir pemohon" },
+      { key: "tempat_lahir", name: "Tempat Lahir", desc: "Tempat lahir pemohon" },
+      { key: "tanggal_lahir", name: "Tanggal Lahir", desc: "Tanggal lahir pemohon" },
       { key: "jenis_kelamin", name: "Jenis Kelamin", desc: "Jenis kelamin pemohon" },
       { key: "alamat", name: "Alamat", desc: "Alamat lengkap tempat tinggal" },
       { key: "pekerjaan", name: "Pekerjaan", desc: "Pekerjaan pemohon" },
-      { key: "dokumen", name: "Nama Dokumen", desc: "Jenis dokumen yang mengalami perbedaan biodata" },
+      { key: "dokumen", name: "Nama Dokumen", desc: "Jenis dokumen yang mengalami perbedaan biodata (cth : ijazah, sertifikat, dll)" },
+      { key: "data_dokumen", name: "Data Dokumen", desc: "Data dokumen yg berbeda (cth : nama, tempat lahir, tanggal lahir, jenis kelamin, alamat, pekerjaan)" },
       { key: "dokumen_a", name: "Data pada Dokumen A", desc: "Data biodata yang tertulis pada dokumen pertama" },
       { key: "dokumen_b", name: "Data pada Dokumen B", desc: "Data biodata yang tertulis pada dokumen kedua" }
     ]
@@ -56,7 +58,8 @@ export const categoryPelayananSurat = [
     dataPelengkap: [
       { key: "nik", name: "NIK", desc: "Nomor Induk Kependudukan" },
       { key: "nama", name: "Nama Lengkap", desc: "Nama sesuai KTP" },
-      { key: "ttl", name: "Tempat & Tanggal Lahir", desc: "Tempat dan tanggal lahir" },
+      { key: "tempat_lahir", name: "Tempat Lahir", desc: "Tempat lahir pemohon" },
+      { key: "tanggal_lahir", name: "Tanggal Lahir", desc: "Tanggal lahir pemohon" },
       { key: "jenis_kelamin", name: "Jenis Kelamin", desc: "Jenis kelamin pemohon" },
       { key: "alamat", name: "Alamat", desc: "Alamat tempat tinggal" },
       { key: "agama", name: "Agama", desc: "Agama pemohon" },
@@ -110,8 +113,6 @@ export const categoryPelayananSurat = [
     ],
     dataText: [],
     dataPelengkap: [
-      { key: "nama_ayah", name: "Nama Ayah", desc: "Nama lengkap ayah" },
-      { key: "nama_ibu", name: "Nama Ibu", desc: "Nama lengkap ibu" },
       { key: "nama_anak", name: "Nama Anak", desc: "Nama bayi/anak" },
       { key: "tanggal_lahir_anak", name: "Tanggal Lahir Anak", desc: "Tanggal lahir anak" },
       { key: "pukul_lahir", name: "Pukul Lahir", desc: "Waktu kelahiran anak" },
@@ -119,7 +120,17 @@ export const categoryPelayananSurat = [
       { key: "jenis_kelamin", name: "Jenis Kelamin Anak", desc: "Jenis kelamin anak" },
       { key: "anak_ke", name: "Anak Ke-", desc: "Urutan kelahiran anak" },
       { key: "nik_ibu", name: "NIK Ibu", desc: "NIK ibu kandung" },
+      { key: "nama_ibu", name: "Nama Ibu", desc: "Nama lengkap ibu" },
+      { key: "tempat_lahir_ibu", name: "Tempat Lahir Ibu", desc: "Tempat lahir ibu kandung" },
+      { key: "tanggal_lahir_ibu", name: "Tanggal Lahir Ibu", desc: "Tanggal lahir ibu kandung" },
+      { key: "pekerjaan_ibu", name: "Pekerjaan Ibu", desc: "Pekerjaan ibu kandung" },
+      { key: "alamat_ibu", name: "Alamat Ibu", desc: "Alamat ibu kandung" },
+      { key: "nama_ayah", name: "Nama Ayah", desc: "Nama lengkap ayah" },
       { key: "nik_ayah", name: "NIK Ayah", desc: "NIK ayah kandung" },
+      { key: "tempat_lahir_ayah", name: "Tempat Lahir Ayah", desc: "Tempat lahir ayah kandung" },
+      { key: "tanggal_lahir_ayah", name: "Tanggal Lahir Ayah", desc: "Tanggal lahir ayah kandung" },
+      { key: "pekerjaan_ayah", name: "Pekerjaan Ayah", desc: "Pekerjaan ayah kandung" },
+      { key: "alamat_ayah", name: "Alamat Ayah", desc: "Alamat ayah kandung" },
       { key: "nama_pelapor", name: "Nama Pelapor", desc: "Nama pihak yang melaporkan" },
       { key: "hubungan_pelapor", name: "Hubungan Pelapor", desc: "Hubungan pelapor dengan anak" },
       { key: "alamat_pelapor", name: "Alamat Pelapor", desc: "Alamat pelapor" }
@@ -144,7 +155,8 @@ export const categoryPelayananSurat = [
     dataPelengkap: [
       { key: "nik", name: "NIK", desc: "Nomor Induk Kependudukan" },
       { key: "nama", name: "Nama Lengkap", desc: "Nama sesuai KTP" },
-      { key: "ttl", name: "Tempat & Tanggal Lahir", desc: "Tempat dan tanggal lahir" },
+      { key: "tempat_lahir", name: "Tempat Lahir", desc: "Tempat lahir" },
+      { key: "tanggal_lahir", name: "Tanggal Lahir", desc: "Tanggal lahir" },
       { key: "jenis_kelamin", name: "Jenis Kelamin", desc: "Jenis kelamin pemohon" },
       { key: "agama", name: "Agama", desc: "Agama pemohon" },
       { key: "alamat", name: "Alamat", desc: "Alamat tempat tinggal" },
@@ -181,7 +193,8 @@ export const categoryPelayananSurat = [
       { key: "hubungan_pelapor", name: "Hubungan dengan Almarhum", desc: "Hubungan pelapor dengan almarhum" },
       { key: "nama_almarhum", name: "Nama Almarhum", desc: "Nama lengkap almarhum" },
       { key: "nik_almarhum", name: "NIK Almarhum", desc: "Nomor Induk Kependudukan almarhum" },
-      { key: "ttl_almarhum", name: "Tempat & Tanggal Lahir Almarhum", desc: "Tempat dan tanggal lahir almarhum" },
+      { key: "tempat_lahir_almarhum", name: "Tempat Lahir Almarhum", desc: "Tempat lahir almarhum" },
+      { key: "tanggal_lahir_almarhum", name: "Tanggal Lahir Almarhum", desc: "Tanggal lahir almarhum" },
       { key: "alamat_almarhum", name: "Alamat Almarhum", desc: "Alamat terakhir almarhum" },
       { key: "agama_almarhum", name: "Agama Almarhum", desc: "Agama almarhum" },
       { key: "tanggal_kematian", name: "Tanggal Kematian", desc: "Tanggal meninggal dunia" },
@@ -213,7 +226,8 @@ export const categoryPelayananSurat = [
     dataText: [],
     dataPelengkap: [
       { key: "nama", name: "Nama Lengkap", desc: "Nama pemohon" },
-      { key: "ttl", name: "Tempat & Tanggal Lahir", desc: "Tempat dan tanggal lahir" },
+      { key: "tempat_lahir", name: "Tempat Lahir", desc: "Tempat lahir" },
+      { key: "tanggal_lahir", name: "Tanggal Lahir", desc: "Tanggal lahir" },
       { key: "jenis_kelamin", name: "Jenis Kelamin", desc: "Jenis kelamin pemohon" },
       { key: "alamat", name: "Alamat", desc: "Alamat tempat tinggal" },
       { key: "pekerjaan", name: "Pekerjaan", desc: "Pekerjaan pemohon/orang tua" },
@@ -250,7 +264,8 @@ export const categoryPelayananSurat = [
     dataPelengkap: [
       { key: "nik", name: "NIK", desc: "Nomor Induk Kependudukan" },
       { key: "nama_pemilik", name: "Nama Pemilik", desc: "Nama pemilik usaha" },
-      { key: "ttl", name: "Tempat & Tanggal Lahir", desc: "Tempat dan tanggal lahir" },
+      { key: "tempat_lahir", name: "Tempat Lahir", desc: "Tempat lahir" },
+      { key: "tanggal_lahir", name: "Tanggal Lahir", desc: "Tanggal lahir" },
       { key: "alamat_pemilik", name: "Alamat Pemilik", desc: "Alamat pemilik usaha" },
       { key: "nama_usaha", name: "Nama Usaha", desc: "Nama usaha" },
       { key: "bidang_usaha", name: "Bidang Usaha", desc: "Bidang atau jenis usaha" },
@@ -289,9 +304,14 @@ export const categoryPelayananSurat = [
         desc: "Nama lengkap pemohon"
       },
       {
-        key: "ttl",
-        name: "Tempat & Tanggal Lahir",
-        desc: "Tempat dan tanggal lahir pemohon"
+        key: "tempat_lahir",
+        name: "Tempat Lahir",
+        desc: "Tempat lahir pemohon"
+      },
+      {
+        key: "tanggal_lahir",
+        name: "Tanggal Lahir",
+        desc: "Tanggal lahir pemohon"
       },
       {
         key: "alamat",
@@ -329,7 +349,8 @@ export const categoryPelayananSurat = [
     dataPelengkap: [
       { key: "nama", name: "Nama Lengkap", desc: "Nama pemilik usaha" },
       { key: "jenis_kelamin", name: "Jenis Kelamin", desc: "Jenis kelamin pemilik usaha" },
-      { key: "ttl", name: "Tempat & Tanggal Lahir", desc: "Tempat dan tanggal lahir" },
+      { key: "tempat_lahir", name: "Tempat Lahir", desc: "Tempat lahir" },
+      { key: "tanggal_lahir", name: "Tanggal Lahir", desc: "Tanggal lahir" },
       { key: "negara", name: "Kewarganegaraan", desc: "Kewarganegaraan pemilik usaha" },
       { key: "agama", name: "Agama", desc: "Agama pemilik usaha" },
       { key: "status_perkawinan", name: "Status Perkawinan", desc: "Status perkawinan" },
@@ -358,7 +379,8 @@ export const categoryPelayananSurat = [
     dataPelengkap: [
       { key: "nik", name: "NIK", desc: "Nomor Induk Kependudukan" },
       { key: "nama", name: "Nama Lengkap", desc: "Nama anak" },
-      { key: "ttl", name: "Tempat & Tanggal Lahir", desc: "Tempat dan tanggal lahir anak" },
+      { key: "tempat_lahir", name: "Tempat Lahir Anak", desc: "Tempat lahir anak" },
+      { key: "tanggal_lahir", name: "Tanggal Lahir Anak", desc: "Tanggal lahir anak" },
       { key: "jenis_kelamin", name: "Jenis Kelamin", desc: "Jenis kelamin anak" },
       { key: "alamat", name: "Alamat", desc: "Alamat tempat tinggal" },
       { key: "pekerjaan", name: "Pekerjaan", desc: "Pekerjaan (jika ada)" },

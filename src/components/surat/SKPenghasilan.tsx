@@ -105,12 +105,12 @@ export default function SKPenghasilan({ data }: { data: any }) {
             <tr>
               <td>Jenis Kelamin</td>
               <td>:</td>
-              <td>{getValue("jenis kelamin")}</td>
+              <td>{getValue("jenis_kelamin")}</td>
             </tr>
             <tr>
               <td>Tempat / Tanggal Lahir</td>
               <td>:</td>
-              <td>{getValue("tempat tanggal lahir")}</td>
+              <td>{`${getValue("tempat_lahir")}, ${getValue("tanggal_lahir")}`}</td>
             </tr>
             <tr>
               <td>Pekerjaan</td>
@@ -136,8 +136,7 @@ export default function SKPenghasilan({ data }: { data: any }) {
               <td style={{ width: "160px" }}>Penghasilan</td>
               <td style={{ width: "10px" }}>:</td>
               <td>
-                Rp {getValue("penghasilan")} (
-                {getValue("penghasilan terbilang")}) per bulan
+                Rp. {getValue("penghasilan")} per bulan
               </td>
             </tr>
           </tbody>
@@ -147,7 +146,7 @@ export default function SKPenghasilan({ data }: { data: any }) {
       {/* KEPERLUAN */}
       <div style={{ marginTop: "20px" }}>
         Surat keterangan ini dibuat untuk keperluan:{" "}
-        <b>{getValue("alasan permohonan")}</b>.
+        <b>{getValue("alasan")}</b>.
       </div>
 
       <div style={{ marginTop: "20px" }}>
