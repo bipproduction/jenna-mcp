@@ -334,7 +334,6 @@ const PelayananRoute = new Elysia({
          .map(({ order, ...rest }) => rest); // hapus order
 
 
-         console.log(dataTextFix)
       const dataHistory = await prisma.historyPelayanan.findMany({
          where: {
             idPengajuanLayanan: data?.id,
@@ -689,6 +688,11 @@ const PelayananRoute = new Elysia({
       })
 
       const dataPelengkapList = (data?.CategoryPelayanan?.dataPelengkap ?? []) as {
+         type: string;
+         options?: {
+            label: string,
+            value: string
+         }[];
          name: string;
          desc: string;
          key: string;
@@ -711,6 +715,8 @@ const PelayananRoute = new Elysia({
                value: item.value,
                desc: ref?.desc ?? "",
                name: ref?.name ?? "",
+               type: ref?.type ?? "",
+               options: ref?.options ?? [],
                order: ref?.order ?? Infinity,
             };
          })
