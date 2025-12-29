@@ -593,7 +593,10 @@ const PelayananRoute = new Elysia({
       const { nomerPengajuan } = body
       const data = await prisma.pelayananAjuan.findFirst({
          where: {
-            noPengajuan: nomerPengajuan
+            noPengajuan: {
+               equals: nomerPengajuan,
+               mode: "insensitive"
+            }
          },
          select: {
             id: true,
@@ -774,6 +777,7 @@ const PelayananRoute = new Elysia({
          success: true,
          message: 'sukses',
          pengajuan: dataPengajuan,
+         linkUpdate: `${process.env.BUN_PUBLIC_BASE_URL}/darmasaba/update-data-surat?pengajuan=${data.noPengajuan}`,
          history: dataHistoryFix,
          warga: warga,
          syaratDokumen: dataSyaratFix,
