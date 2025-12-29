@@ -23,3 +23,9 @@ export const enumStatusPerkawinan = [
    { label: "Cerai Hidup", value: "Cerai Hidup" },
    { label: "Cerai Mati", value: "Cerai Mati" }
 ];
+
+export const enumStatusTempatUsaha = [
+   { label: "Milik Sendiri", value: "Milik Sendiri" },
+   { label: "Sewa", value: "Sewa" },
+   { label: "Pinjam", value: "Pinjam" }
+];
