@@ -4,13 +4,13 @@ import { IconCheck } from "@tabler/icons-react";
 type SuccessPengajuanProps = {
   noPengajuan: string;
   onClose?: () => void;
-  category?: 'create' | 'update';
+  category?: "create" | "update";
 };
 
 export default function SuccessPengajuan({
   noPengajuan,
   onClose,
-  category
+  category,
 }: SuccessPengajuanProps) {
   return (
     <Center h="100vh">
@@ -19,11 +19,15 @@ export default function SuccessPengajuan({
           <IconCheck size={56} color="green" />
 
           <Title order={3} ta="center">
-            {category == 'create' ? 'Pengajuan Berhasil Dibuat' : 'Pengajuan Berhasil Diupdate'}
+            {category == "create"
+              ? "Pengajuan Berhasil Dibuat"
+              : "Pengajuan Berhasil Diupdate"}
           </Title>
 
           <Text ta="center" size="sm" c="dimmed">
-            {category == 'create' ? 'Pengajuan layanan surat sudah dibuat dengan nomor:' : 'Pengajuan layanan surat sudah diupdate dengan nomor:'}
+            {category == "create"
+              ? "Pengajuan layanan surat sudah dibuat dengan nomor:"
+              : "Pengajuan layanan surat sudah diupdate dengan nomor:"}
           </Text>
 
           <Badge size="xl" variant="light" color="green">

@@ -7,7 +7,7 @@ export default function SKBedaBiodataDiri({ data }: { data: any }) {
   const getValue = (jenis: string) =>
     _.upperFirst(
       data.surat.dataText.find((item: any) => item.jenis === jenis)?.value ||
-      "",
+        "",
     );
 
   const loadImage = async () => {
@@ -146,9 +146,7 @@ export default function SKBedaBiodataDiri({ data }: { data: any }) {
             <tr>
               <td style={{ width: "160px" }}>1. {getValue("data_dokumen")}</td>
               <td style={{ width: "10px" }}></td>
-              <td>
-                {/* {getValue("nama")} */}
-              </td>
+              <td>{/* {getValue("nama")} */}</td>
             </tr>
             <tr>
               <td>Tertulis pada dokumen A</td>
