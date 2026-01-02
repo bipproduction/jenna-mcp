@@ -437,7 +437,12 @@ function DetailDataHistori({ data }: { data: any }) {
           </Title>
         </Flex>
         <Divider my={0} />
-        <Spoiler maxHeight={200} showLabel="Show more" hideLabel="Hide" transitionDuration={1000}>
+        <Spoiler
+          maxHeight={200}
+          showLabel="Show more"
+          hideLabel="Hide"
+          transitionDuration={1000}
+        >
           <Table>
             <Table.Thead>
               <Table.Tr>

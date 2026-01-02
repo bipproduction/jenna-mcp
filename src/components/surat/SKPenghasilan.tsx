@@ -135,9 +135,7 @@ export default function SKPenghasilan({ data }: { data: any }) {
             <tr>
               <td style={{ width: "160px" }}>Penghasilan</td>
               <td style={{ width: "10px" }}>:</td>
-              <td>
-                Rp. {getValue("penghasilan")} per bulan
-              </td>
+              <td>Rp. {getValue("penghasilan")} per bulan</td>
             </tr>
           </tbody>
         </table>
@@ -145,8 +143,8 @@ export default function SKPenghasilan({ data }: { data: any }) {
 
       {/* KEPERLUAN */}
       <div style={{ marginTop: "20px" }}>
-        Surat keterangan ini dibuat untuk keperluan:{" "}
-        <b>{getValue("alasan")}</b>.
+        Surat keterangan ini dibuat untuk keperluan: <b>{getValue("alasan")}</b>
+        .
       </div>
 
       <div style={{ marginTop: "20px" }}>

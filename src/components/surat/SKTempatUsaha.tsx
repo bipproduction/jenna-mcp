@@ -71,7 +71,10 @@ export default function SKTempatUsaha({ data }: { data: any }) {
             label="Tempat/Tanggal Lahir"
             value={`${getValue("tempat_lahir")}, ${getValue("tanggal_lahir")}`}
           />
-          <Row label="Alamat Pemilik Usaha" value={getValue("alamat_pemilik")} />
+          <Row
+            label="Alamat Pemilik Usaha"
+            value={getValue("alamat_pemilik")}
+          />
           <Row label="Nomor KTP" value={getValue("nik")} />
         </div>
 
@@ -86,14 +89,8 @@ export default function SKTempatUsaha({ data }: { data: any }) {
           <Row label="Nama Usaha" value={getValue("nama_usaha")} />
           <Row label="Bidang Usaha" value={getValue("bidang_usaha")} />
           <Row label="Alamat Usaha" value={getValue("alamat_usaha")} />
-          <Row
-            label="Status Tempat Usaha"
-            value={getValue("status_tempat")}
-          />
-          <Row
-            label="Luas Tempat Usaha"
-            value={getValue("luas_usaha")}
-          />
+          <Row label="Status Tempat Usaha" value={getValue("status_tempat")} />
+          <Row label="Luas Tempat Usaha" value={getValue("luas_usaha")} />
           <Row label="Jumlah Karyawan" value={getValue("jumlah_karyawan")} />
         </div>
 

@@ -7,7 +7,7 @@ export default function SKKematian({ data }: { data: any }) {
   const getValue = (jenis: string) =>
     _.upperFirst(
       data.surat.dataText.find((item: any) => item.jenis === jenis)?.value ||
-      "",
+        "",
     );
 
   const loadImage = async () => {

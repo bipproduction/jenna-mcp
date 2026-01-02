@@ -98,7 +98,9 @@ export default function SKYatim({ data }: { data: any }) {
           </tr>
           <tr>
             <td>Tempat/Tanggal Lahir</td>
-            <td>: {`${getValue("tempat_lahir")}, ${getValue("tanggal_lahir")}`}</td>
+            <td>
+              : {`${getValue("tempat_lahir")}, ${getValue("tanggal_lahir")}`}
+            </td>
           </tr>
           <tr>
             <td>Jenis Kelamin</td>
