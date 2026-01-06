@@ -324,6 +324,7 @@ export default function FormSurat() {
                 <Grid>
                   <Grid.Col span={12}>
                     <Select
+                      allowDeselect={false}
                       label={
                         <FieldLabel
                           label="Jenis Surat"
@@ -396,6 +397,7 @@ export default function FormSurat() {
                             <Grid.Col span={6} key={index}>
                               {item.type == "enum" ? (
                                 <Select
+                                  allowDeselect={false}
                                   label={
                                     <FieldLabel
                                       label={item.name}
@@ -430,8 +432,8 @@ export default function FormSurat() {
                                   onChange={(e) => {
                                     const formatted = e
                                       ? dayjs(e)
-                                          .locale("id")
-                                          .format("DD MMMM YYYY")
+                                        .locale("id")
+                                        .format("DD MMMM YYYY")
                                       : "";
                                     validationForm({
                                       key: "dataPelengkap",
