@@ -712,7 +712,7 @@ function DataUpdate({
                               (n: any) => n.key === item.key,
                             )?.value,
                           )
-                          : parseTanggalID(item.value)
+                          :   parseTanggalID(item.value)
                       }
                     />
                   ) : (
