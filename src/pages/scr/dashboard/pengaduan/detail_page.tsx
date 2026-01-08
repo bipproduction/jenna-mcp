@@ -149,7 +149,6 @@ function DetailDataPengaduan({
           type: "success",
         });
 
-        console.log('wa-logs', resWA.data?.message)
         if (resWA?.status === 200) {
           if (resWA.data?.success) {
             notification({
