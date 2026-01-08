@@ -57,7 +57,7 @@ Terima kasih atas partisipasi dan kepercayaan Bapak/Ibu.`
             },
          }
       );
-
+      console.log('token', process.env.WA_SERVER_TOKEN)
       console.log('wa-res backend', res)
 
       if (res.status !== 200)
