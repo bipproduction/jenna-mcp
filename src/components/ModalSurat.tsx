@@ -45,7 +45,6 @@ export default function ModalSurat({
     }),
   );
 
-  console.log('surat', surat)
 
   useShallowEffect(() => {
     mutate();
@@ -53,9 +52,7 @@ export default function ModalSurat({
 
   const uploadPdf = async () => {
     try {
-      console.log('upload function' + data)
       if (data && data.data && data.data.surat && (data.data.surat.file == "" || data.data.surat.file == null)) {
-        console.log('upload if')
         setUploading({ text: "Mengupload", value: 75 });
         const element = hiddenRef.current;
         const canvas = await html2canvas(element, {
@@ -110,9 +107,11 @@ export default function ModalSurat({
             onClose({ success: false, data: "" });
           }, 1000)
         }
-
-
-        console.log('upload else')
+      } else {
+        setUploading({ text: "Gagal", value: 100 });
+        setTimeout(() => {
+          onClose({ success: false, data: "" });
+        }, 1000)
       }
 
     } catch (error) {
@@ -121,13 +120,10 @@ export default function ModalSurat({
   }
 
   useShallowEffect(() => {
-    console.log('jalan')
     if (open) {
-      console.log('open')
       setTimeout(() => {
-        console.log('upload-timeout')
         uploadPdf();
-      }, 5000);
+      }, 3000);
     }
   }, [surat, open]);
 

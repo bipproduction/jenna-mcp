@@ -96,7 +96,7 @@ export default function FormSurat() {
         setJenisSuratFix({ name: "", id: "" });
       } else {
         const namaJenis = fromSlug(jenisSurat);
-        const data = listCategory.find((item: any) => item.name == namaJenis);
+        const data = listCategory.find((item: any) => item.name.toUpperCase() == namaJenis.toUpperCase());
         if (!data) return;
         setJenisSuratFix(data);
       }

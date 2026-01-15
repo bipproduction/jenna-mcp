@@ -128,8 +128,6 @@ function DetailDataPengajuan({
   const [loadingUpdate, setLoadingUpdate] = useState(false)
   const [loadingFS, setLoadingFS] = useState({ value: false, text: "" })
 
-  console.log('data nya', data)
-
   useEffect(() => {
     async function fetchHost() {
       const { data } = await apiFetch.api.user.find.get();
@@ -165,6 +163,11 @@ function DetailDataPengajuan({
             message: "Success send message to warga",
             type: "success",
           });
+
+          if (status == "selesai") {
+            onAction()
+          }
+
         } else {
           notification({
             title: "Failed",
