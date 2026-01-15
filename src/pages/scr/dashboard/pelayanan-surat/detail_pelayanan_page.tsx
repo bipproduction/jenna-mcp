@@ -128,6 +128,8 @@ function DetailDataPengajuan({
   const [loadingUpdate, setLoadingUpdate] = useState(false)
   const [loadingFS, setLoadingFS] = useState({ value: false, text: "" })
 
+  console.log('data nya', data)
+
   useEffect(() => {
     async function fetchHost() {
       const { data } = await apiFetch.api.user.find.get();
@@ -460,12 +462,14 @@ function DetailDataPengajuan({
           )}
         </Stack>
       </Modal>
+
+      {/* MODAL PREVIEW SURAT */}
       {data?.status == "selesai" && !data?.fileSurat && (
         <ModalSurat
           open={openedPreview}
           onClose={(val) => {
             setOpenedPreview(false)
-            setUploading({ ok: true, file: val })
+            setUploading({ ok: val.success, file: val.data })
           }}
           surat={data?.idSurat}
         />
@@ -637,18 +641,31 @@ function DetailDataPengajuan({
                     Setujui
                   </Button>
                 </Group>
-              ) : data?.status === "selesai" ? (
-                <Group justify="center" grow>
-                  <Button
-                    variant="light"
-                    onClick={() => { setViewImg({ file: data?.fileSurat, folder: "surat" }) }}
-                  >
-                    Surat
-                  </Button>
-                </Group>
-              ) : (
-                <></>
-              )}
+              ) : data?.status === "selesai" ?
+                !data?.fileSurat ?
+                  (
+                    <Group justify="center" grow>
+                      <Button
+                        variant="light"
+                        onClick={() => { setOpenedPreview(true) }}
+                      >
+                        Kirim Ulang Surat
+                      </Button>
+                    </Group>
+                  )
+                  :
+                  (
+                    <Group justify="center" grow>
+                      <Button
+                        variant="light"
+                        onClick={() => { setViewImg({ file: data?.fileSurat, folder: "surat" }) }}
+                      >
+                        Surat
+                      </Button>
+                    </Group>
+                  ) : (
+                  <></>
+                )}
             </Grid.Col>
           </Grid>
         </Stack>
