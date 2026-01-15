@@ -269,6 +269,8 @@ const PelayananRoute = new Elysia({
          }
       })
 
+      console.log('data surat', dataSurat, data.id)
+
       const dataSyarat = await prisma.syaratDokumenPelayanan.findMany({
          where: {
             idPengajuanLayanan: data?.id,
@@ -399,6 +401,8 @@ const PelayananRoute = new Elysia({
          syaratDokumen: dataSyaratFix,
          dataText: dataTextFix,
       }
+
+      console.log('data fix', datafix)
 
       return datafix
    }, {
