@@ -163,6 +163,11 @@ function DetailDataPengajuan({
             message: "Success send message to warga",
             type: "success",
           });
+
+          if (status == "selesai") {
+            onAction()
+          }
+
         } else {
           notification({
             title: "Failed",
