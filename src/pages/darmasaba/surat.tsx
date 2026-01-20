@@ -648,6 +648,7 @@ function FileInputWrapper({
         leftSection={<IconUpload />}
         aria-label={label}
         name={name}
+        clearable={true}
       />
 
       {preview ? (

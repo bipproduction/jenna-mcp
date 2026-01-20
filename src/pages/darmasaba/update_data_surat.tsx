@@ -241,6 +241,7 @@ function FileInputWrapper({
           aria-label={label}
           name={name}
           disabled={disabled}
+          clearable={true}
         />
 
         {preview ? (
