@@ -42,6 +42,7 @@ import useSWR from "swr";
 type DataItem = {
   key: string;
   value: string;
+  required: boolean;
 };
 
 type FormSurat = {
@@ -119,15 +120,17 @@ export default function FormSurat() {
         nama: "",
         phone: "",
         dataPelengkap: (get.data?.dataPelengkap || []).map(
-          (item: { key: string }) => ({
+          (item: { key: string, required: boolean }) => ({
             key: item.key,
             value: "",
+            required: item.required
           }),
         ),
         syaratDokumen: (get.data?.syaratDokumen || []).map(
-          (item: { key: string }) => ({
+          (item: { key: string, required: boolean }) => ({
             key: item.key,
             value: "",
+            required: item.required
           }),
         ),
       });
@@ -167,10 +170,10 @@ export default function FormSurat() {
       if (Array.isArray(value)) {
         return value.some(
           (item) =>
-            typeof item.value === "string" && item.value.trim() === "",
+            (typeof item.value === "string" && item.value.trim() === "" && item.required) || (typeof item.value === "object" && item.value === null && item.required),
         );
       }
-      return typeof value === "string" && value.trim() === "";
+      return typeof value === "string" && value.trim() === "" ;
     });
 
     if (isFormKosong) {
@@ -276,13 +279,14 @@ export default function FormSurat() {
     value: any;
   }) {
     if (key === "dataPelengkap" || key === "syaratDokumen") {
-      const errorMsg = validateField(value.key, value.value);
+      if (value.required == true) {
+        const errorMsg = validateField(value.key, value.value);
 
-      setErrors((prev) => ({
-        ...prev,
-        [value.key]: errorMsg,
-      }));
-
+        setErrors((prev) => ({
+          ...prev,
+          [value.key]: errorMsg,
+        }));
+      }
       setFormSurat((prev) => ({
         ...prev,
         [key]: updateArrayByKey(prev[key], value.key, value.value),
@@ -400,7 +404,7 @@ export default function FormSurat() {
                 <Grid>
                   <Grid.Col span={6}>
                     <TextInput
-                      label={<FieldLabel label="Nama" hint="Nama kontak" />}
+                      label={<FieldLabel label="Nama" hint="Nama kontak" required />}
                       placeholder="Budi Setiawan"
                       value={formSurat.nama}
                       error={errors.nama_kontak}
@@ -414,6 +418,7 @@ export default function FormSurat() {
                     <TextInput
                       label={
                         <FieldLabel
+                          required
                           label="Nomor Telephone"
                           hint="Nomor telephone yang dapat dihubungi / terhubung dengan whatsapp"
                         />
@@ -450,6 +455,7 @@ export default function FormSurat() {
                                     <FieldLabel
                                       label={item.name}
                                       hint={item.desc}
+                                      required={item.required}
                                     />
                                   }
                                   data={item.options ?? []}
@@ -457,7 +463,7 @@ export default function FormSurat() {
                                   onChange={(e) => {
                                     validationForm({
                                       key: "dataPelengkap",
-                                      value: { key: item.key, value: e },
+                                      value: { key: item.key, value: e, required: item.required },
                                     });
                                   }}
                                   value={
@@ -474,6 +480,7 @@ export default function FormSurat() {
                                     <FieldLabel
                                       label={item.name}
                                       hint={item.desc}
+                                      required={item.required}
                                     />
                                   }
                                   placeholder={item.name}
@@ -488,6 +495,7 @@ export default function FormSurat() {
                                       value: {
                                         key: item.key,
                                         value: formatted,
+                                        required: item.required,
                                       },
                                     });
                                   }}
@@ -500,6 +508,7 @@ export default function FormSurat() {
                                     <FieldLabel
                                       label={item.name}
                                       hint={item.desc}
+                                      required={item.required}
                                     />
                                   }
                                   placeholder={item.name}
@@ -509,6 +518,7 @@ export default function FormSurat() {
                                       value: {
                                         key: item.key,
                                         value: e.target.value,
+                                        required: item.required,
                                       },
                                     })
                                   }
@@ -545,6 +555,7 @@ export default function FormSurat() {
                                   })
                                 }
                                 name={item.name}
+                                required={item.required}
                               />
                             </Grid.Col>
                           ),
@@ -569,10 +580,20 @@ export default function FormSurat() {
   );
 }
 
-function FieldLabel({ label, hint }: { label: string; hint?: string }) {
+function FieldLabel({ label, hint, required = false, }: { label: string; hint?: string; required?: boolean; }) {
   return (
     <Group justify="apart" gap="xs" align="center">
-      <Text fw={600}>{label}</Text>
+      <Group gap={4} align="center">
+        <Text fw={600}>
+          {label}
+          {required && (
+            <Text span c="red" ml={4}>
+              *
+            </Text>
+          )}
+        </Text>
+      </Group>
+
       {hint && (
         <Tooltip label={hint} withArrow>
           <ActionIcon size={24} variant="subtle">
@@ -583,6 +604,7 @@ function FieldLabel({ label, hint }: { label: string; hint?: string }) {
     </Group>
   );
 }
+
 
 function FormSection({
   title,
@@ -619,6 +641,7 @@ function FileInputWrapper({
   preview,
   name,
   description,
+  required = false,
 }: {
   label: string;
   placeholder?: string;
@@ -627,12 +650,20 @@ function FileInputWrapper({
   preview?: string | null;
   name: string;
   description?: string;
+  required?: boolean;
 }) {
   return (
     <Stack gap="xs">
       <Flex direction={"column"}>
         <Group justify="apart" align="center">
-          <Text fw={500}>{label}</Text>
+          <Text fw={500}>
+            {label}
+            {required && (
+              <Text span c="red" ml={4}>
+                *
+              </Text>
+            )}
+          </Text>
         </Group>
         {description && (
           <Text size="sm" c="dimmed" mt={4} style={{ lineHeight: 1.2 }}>
@@ -648,6 +679,7 @@ function FileInputWrapper({
         leftSection={<IconUpload />}
         aria-label={label}
         name={name}
+        clearable={true}
       />
 
       {preview ? (

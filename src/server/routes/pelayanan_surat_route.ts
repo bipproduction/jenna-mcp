@@ -685,17 +685,20 @@ const PelayananRoute = new Elysia({
          name: string;
          desc: string;
          key: string;
+         required: boolean;
       }[];
 
       const dataSyaratFix = dataSyarat.map((item) => {
          const desc = syaratDokumen.find((v) => v.key == item.jenis)?.desc
          const name = syaratDokumen.find((v) => v.key == item.jenis)?.name
+         const required = syaratDokumen.find((v) => v.key == item.jenis)?.required
          return {
             id: item.id,
             key: item.jenis,
             value: item.value,
             name: name ?? '',
-            desc: desc ?? ''
+            desc: desc ?? '',
+            required: required ?? true
          }
       })
 
@@ -708,6 +711,7 @@ const PelayananRoute = new Elysia({
          name: string;
          desc: string;
          key: string;
+         required: boolean;
       }[];
 
       const refMap = new Map(
@@ -730,6 +734,7 @@ const PelayananRoute = new Elysia({
                type: ref?.type ?? "",
                options: ref?.options ?? [],
                order: ref?.order ?? Infinity,
+               required: ref?.required ?? true
             };
          })
          .sort((a, b) => a.order - b.order)
