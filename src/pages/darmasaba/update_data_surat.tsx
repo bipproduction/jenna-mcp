@@ -781,6 +781,10 @@ function DataUpdate({
                         dataPelengkap.find((n: any) => n.key == item.key)?.value
                       }
                       disabled={status != "ditolak" && status != "antrian"}
+                      rightSection={
+                        item.satuan != null &&
+                        <Text mr={"lg"}>{item.satuan}</Text>
+                      }
                     />
                   )}
                 </Grid.Col>
@@ -789,7 +793,7 @@ function DataUpdate({
           </FormSection>
 
           <FormSection
-            title="Syarat Dokumen"
+            title="Syarat Dokumen hjh"
             description="Syarat dokumen yang diperlukan"
             icon={<IconFiles size={16} />}
           >

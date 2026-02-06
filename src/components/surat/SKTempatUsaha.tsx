@@ -90,7 +90,7 @@ export default function SKTempatUsaha({ data }: { data: any }) {
           <Row label="Bidang Usaha" value={getValue("bidang_usaha")} />
           <Row label="Alamat Usaha" value={getValue("alamat_usaha")} />
           <Row label="Status Tempat Usaha" value={getValue("status_tempat")} />
-          <Row label="Luas Tempat Usaha" value={getValue("luas_usaha")} />
+          <Row label="Luas Tempat Usaha" value={getValue("luas_usaha") + " m2"} />
           <Row label="Jumlah Karyawan" value={getValue("jumlah_karyawan")} />
         </div>
 
