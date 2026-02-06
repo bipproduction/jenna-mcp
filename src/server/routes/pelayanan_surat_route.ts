@@ -315,6 +315,7 @@ const PelayananRoute = new Elysia({
          }[]; name: string;
          desc: string;
          key: string;
+         satuan?: string;
       }[];
 
       const refMap = new Map(
@@ -336,6 +337,7 @@ const PelayananRoute = new Elysia({
                type: ref?.type ?? "",
                options: ref?.options ?? [],
                order: ref?.order ?? Infinity,
+               satuan: ref?.satuan ?? null
             };
          })
          .sort((a, b) => a.order - b.order)
@@ -712,6 +714,7 @@ const PelayananRoute = new Elysia({
          desc: string;
          key: string;
          required: boolean;
+         satuan?: string;
       }[];
 
       const refMap = new Map(
@@ -734,7 +737,8 @@ const PelayananRoute = new Elysia({
                type: ref?.type ?? "",
                options: ref?.options ?? [],
                order: ref?.order ?? Infinity,
-               required: ref?.required ?? true
+               required: ref?.required ?? true,
+               satuan: ref?.satuan ?? null
             };
          })
          .sort((a, b) => a.order - b.order)

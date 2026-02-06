@@ -31,7 +31,7 @@ import {
   IconInfoCircle,
   IconNotes,
   IconPhone,
-  IconUpload,
+  IconUpload
 } from "@tabler/icons-react";
 import dayjs from "dayjs";
 import "dayjs/locale/id";
@@ -526,6 +526,10 @@ export default function FormSurat() {
                                     formSurat.dataPelengkap.find(
                                       (n: any) => n.key == item.key,
                                     )?.value
+                                  }
+                                  rightSection={
+                                    item.satuan != null &&
+                                    <Text mr={"lg"}>{item.satuan}</Text>
                                   }
                                 />
                               )}
