@@ -25,6 +25,7 @@ COPY src ./src
 COPY types ./types
 COPY tsconfig.json bunfig.toml ./
 
+
 # BUN_PUBLIC_* vars are baked into the browser bundle at build time
 ARG BUN_PUBLIC_BASE_URL
 ENV BUN_PUBLIC_BASE_URL=${BUN_PUBLIC_BASE_URL}
