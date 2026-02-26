@@ -17,6 +17,7 @@ RUN bun install --frozen-lockfile
 # ---- builder ----
 FROM deps AS builder
 
+
 COPY prisma ./prisma
 RUN bunx prisma generate
 
